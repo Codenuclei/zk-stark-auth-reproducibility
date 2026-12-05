@@ -1,0 +1,2060 @@
+{
+  "metadata": {
+    "timestamp": "2026-05-01T09:01:19.503Z",
+    "environment": "Node.js worker_threads (250 virtual devices, 1 physical machine)",
+    "num_devices": 250,
+    "parallel_workers": 8,
+    "server_mode": false,
+    "gbsr_enabled": true,
+    "gbsr_load_range": "10\u2013500 step 5",
+    "total_elapsed_ms": 21164.5464,
+    "silicon_note": "All sessions ran on one physical machine. GPU fingerprint identical for all."
+  },
+  "statistics": {
+    "total_devices": 250,
+    "successful": 250,
+    "failed": 0,
+    "success_rate_pct": "100.00",
+    "zk_proof_ms": {
+      "mean": "27.07",
+      "min": "16.16",
+      "max": "59.95",
+      "std": "5.53"
+    },
+    "gbsr_search_ms": {
+      "mean": "556.85",
+      "min": "424.95",
+      "max": "833.53",
+      "std": "76.69"
+    },
+    "total_auth_ms": {
+      "mean": "584.78",
+      "min": "441.72",
+      "max": "873.49",
+      "std": "80.71"
+    },
+    "gbsr_resonance": {
+      "mean": "10.0",
+      "min": 10,
+      "max": 10,
+      "std": "0.00",
+      "ceiling_hits": 0,
+      "distribution": {
+        "0-49": 250
+      }
+    },
+    "gbsr_recovery_us": {
+      "mean": "36.60",
+      "min": "25.50",
+      "max": "225.80"
+    },
+    "hardware_note": {
+      "gpu_uniqueness": "N/A \u2014 all sessions share the same physical GPU",
+      "gbsr_uniqueness": "0.4% unique resonance indices",
+      "silicon_diversity": "None (single machine). True 250-device diversity requires real hardware.",
+      "recommendation": "Use BrowserStack / Sauce Labs for cross-device real silicon data."
+    }
+  },
+  "runs": [
+    {
+      "device_index": 0,
+      "zk_proof_ms": 59.9476,
+      "gbsr_search_ms": 746.5305999999998,
+      "total_auth_ms": 807.8616,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 1,
+      "zk_proof_ms": 39.3544,
+      "gbsr_search_ms": 791.3478,
+      "total_auth_ms": 831.9433,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 2,
+      "zk_proof_ms": 44.1213,
+      "gbsr_search_ms": 798.5748000000003,
+      "total_auth_ms": 844.081,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 3,
+      "zk_proof_ms": 53.3954,
+      "gbsr_search_ms": 736.2904,
+      "total_auth_ms": 790.8945,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 4,
+      "zk_proof_ms": 38.4999,
+      "gbsr_search_ms": 797.8653999999998,
+      "total_auth_ms": 837.5803,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 5,
+      "zk_proof_ms": 47.5231,
+      "gbsr_search_ms": 741.8155,
+      "total_auth_ms": 790.4452,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 6,
+      "zk_proof_ms": 30.0978,
+      "gbsr_search_ms": 812.9087,
+      "total_auth_ms": 843.9836,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 7,
+      "zk_proof_ms": 42.9965,
+      "gbsr_search_ms": 782.3835000000005,
+      "total_auth_ms": 826.2903,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 8,
+      "zk_proof_ms": 38.5184,
+      "gbsr_search_ms": 766.3058000000002,
+      "total_auth_ms": 805.7556,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 9,
+      "zk_proof_ms": 36.0177,
+      "gbsr_search_ms": 793.2328999999997,
+      "total_auth_ms": 830.768,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 10,
+      "zk_proof_ms": 38.7583,
+      "gbsr_search_ms": 833.5330000000001,
+      "total_auth_ms": 873.4907,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 11,
+      "zk_proof_ms": 37.2213,
+      "gbsr_search_ms": 739.4894,
+      "total_auth_ms": 777.7266,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 12,
+      "zk_proof_ms": 38.8205,
+      "gbsr_search_ms": 777.1013,
+      "total_auth_ms": 816.9518,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 13,
+      "zk_proof_ms": 37.3639,
+      "gbsr_search_ms": 796.901,
+      "total_auth_ms": 835.7033,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 14,
+      "zk_proof_ms": 37.4368,
+      "gbsr_search_ms": 781.1478,
+      "total_auth_ms": 819.4789,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 15,
+      "zk_proof_ms": 38.5125,
+      "gbsr_search_ms": 761.7344999999997,
+      "total_auth_ms": 801.2404,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 16,
+      "zk_proof_ms": 35.467,
+      "gbsr_search_ms": 791.7419999999997,
+      "total_auth_ms": 828.2461,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 17,
+      "zk_proof_ms": 33.3736,
+      "gbsr_search_ms": 784.5623,
+      "total_auth_ms": 818.9262,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 18,
+      "zk_proof_ms": 36.0228,
+      "gbsr_search_ms": 713.6674000000002,
+      "total_auth_ms": 751.1918,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 19,
+      "zk_proof_ms": 36.2827,
+      "gbsr_search_ms": 762.0868999999999,
+      "total_auth_ms": 799.257,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 20,
+      "zk_proof_ms": 35.2701,
+      "gbsr_search_ms": 728.8758,
+      "total_auth_ms": 765.2063,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 21,
+      "zk_proof_ms": 34.5427,
+      "gbsr_search_ms": 769.1621999999998,
+      "total_auth_ms": 805.3215,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 22,
+      "zk_proof_ms": 35.3246,
+      "gbsr_search_ms": 731.6823000000003,
+      "total_auth_ms": 768.1549,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 23,
+      "zk_proof_ms": 36.1664,
+      "gbsr_search_ms": 765.5407,
+      "total_auth_ms": 802.6914,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 24,
+      "zk_proof_ms": 32.1744,
+      "gbsr_search_ms": 608.2484999999998,
+      "total_auth_ms": 641.4897,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 25,
+      "zk_proof_ms": 33.5236,
+      "gbsr_search_ms": 647.7515999999999,
+      "total_auth_ms": 682.1432,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 26,
+      "zk_proof_ms": 32.9576,
+      "gbsr_search_ms": 613.6038,
+      "total_auth_ms": 647.3477,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 27,
+      "zk_proof_ms": 31.8685,
+      "gbsr_search_ms": 650.4214999999999,
+      "total_auth_ms": 683.1668,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 28,
+      "zk_proof_ms": 32.3557,
+      "gbsr_search_ms": 638.1894999999998,
+      "total_auth_ms": 671.4222,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 29,
+      "zk_proof_ms": 32.8527,
+      "gbsr_search_ms": 632.1654000000001,
+      "total_auth_ms": 665.9101,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 30,
+      "zk_proof_ms": 30.5532,
+      "gbsr_search_ms": 633.8261,
+      "total_auth_ms": 665.1567,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 31,
+      "zk_proof_ms": 33.6309,
+      "gbsr_search_ms": 627.6685000000001,
+      "total_auth_ms": 662.2676,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 32,
+      "zk_proof_ms": 26.0941,
+      "gbsr_search_ms": 533.4685999999999,
+      "total_auth_ms": 560.3664,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 33,
+      "zk_proof_ms": 25.0577,
+      "gbsr_search_ms": 538.4694,
+      "total_auth_ms": 564.6082,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 34,
+      "zk_proof_ms": 25.9187,
+      "gbsr_search_ms": 550.9623000000001,
+      "total_auth_ms": 577.6722,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 35,
+      "zk_proof_ms": 24.5614,
+      "gbsr_search_ms": 554.8642,
+      "total_auth_ms": 580.3289,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 36,
+      "zk_proof_ms": 30.013,
+      "gbsr_search_ms": 540.0556000000003,
+      "total_auth_ms": 571.4252,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 37,
+      "zk_proof_ms": 27.1024,
+      "gbsr_search_ms": 542.4878,
+      "total_auth_ms": 570.4623,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 38,
+      "zk_proof_ms": 26.869,
+      "gbsr_search_ms": 566.0546999999998,
+      "total_auth_ms": 593.5786,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 39,
+      "zk_proof_ms": 25.921,
+      "gbsr_search_ms": 555.777,
+      "total_auth_ms": 582.7066,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 40,
+      "zk_proof_ms": 24.9119,
+      "gbsr_search_ms": 522.3665,
+      "total_auth_ms": 548.3365,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 41,
+      "zk_proof_ms": 26.8679,
+      "gbsr_search_ms": 527.7942000000002,
+      "total_auth_ms": 555.2621,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 42,
+      "zk_proof_ms": 25.9033,
+      "gbsr_search_ms": 525.212,
+      "total_auth_ms": 551.7688,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 43,
+      "zk_proof_ms": 31.3521,
+      "gbsr_search_ms": 484.8280000000001,
+      "total_auth_ms": 516.9517,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 44,
+      "zk_proof_ms": 25.5961,
+      "gbsr_search_ms": 523.9960000000001,
+      "total_auth_ms": 550.2944,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 45,
+      "zk_proof_ms": 25.2192,
+      "gbsr_search_ms": 542.3783000000002,
+      "total_auth_ms": 568.2977,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 46,
+      "zk_proof_ms": 24.5184,
+      "gbsr_search_ms": 573.8072000000001,
+      "total_auth_ms": 599.2922,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 47,
+      "zk_proof_ms": 41.6846,
+      "gbsr_search_ms": 537.8339,
+      "total_auth_ms": 580.4389,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 48,
+      "zk_proof_ms": 24.6875,
+      "gbsr_search_ms": 498.8018000000001,
+      "total_auth_ms": 524.228,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 49,
+      "zk_proof_ms": 24.4749,
+      "gbsr_search_ms": 521.1917,
+      "total_auth_ms": 546.3483,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 50,
+      "zk_proof_ms": 23.8051,
+      "gbsr_search_ms": 521.8566,
+      "total_auth_ms": 546.3704,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 51,
+      "zk_proof_ms": 24.9252,
+      "gbsr_search_ms": 503.65350000000007,
+      "total_auth_ms": 529.1783,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 52,
+      "zk_proof_ms": 27.8925,
+      "gbsr_search_ms": 484.23179999999996,
+      "total_auth_ms": 513.3776,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 53,
+      "zk_proof_ms": 25.991,
+      "gbsr_search_ms": 487.03639999999996,
+      "total_auth_ms": 513.8139,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 54,
+      "zk_proof_ms": 24.034,
+      "gbsr_search_ms": 493.02929999999986,
+      "total_auth_ms": 517.8868,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 55,
+      "zk_proof_ms": 29.6151,
+      "gbsr_search_ms": 491.53319999999997,
+      "total_auth_ms": 522.1229,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 56,
+      "zk_proof_ms": 24.447,
+      "gbsr_search_ms": 574.0364000000002,
+      "total_auth_ms": 599.5323,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 57,
+      "zk_proof_ms": 30.9238,
+      "gbsr_search_ms": 535.4309000000001,
+      "total_auth_ms": 567.155,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 58,
+      "zk_proof_ms": 27.1899,
+      "gbsr_search_ms": 559.4070999999999,
+      "total_auth_ms": 587.3182,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 59,
+      "zk_proof_ms": 23.4079,
+      "gbsr_search_ms": 554.4664000000002,
+      "total_auth_ms": 578.7512,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 60,
+      "zk_proof_ms": 23.3054,
+      "gbsr_search_ms": 585.2338000000001,
+      "total_auth_ms": 609.4161,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 61,
+      "zk_proof_ms": 30.887,
+      "gbsr_search_ms": 539.4519000000001,
+      "total_auth_ms": 571.4473,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 62,
+      "zk_proof_ms": 25.3003,
+      "gbsr_search_ms": 558.689,
+      "total_auth_ms": 584.7797,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 63,
+      "zk_proof_ms": 25.7773,
+      "gbsr_search_ms": 561.6475999999999,
+      "total_auth_ms": 588.6215,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 64,
+      "zk_proof_ms": 23.0251,
+      "gbsr_search_ms": 490.1843000000002,
+      "total_auth_ms": 514.3642,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 65,
+      "zk_proof_ms": 26.5309,
+      "gbsr_search_ms": 525.1479999999999,
+      "total_auth_ms": 552.3688,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 66,
+      "zk_proof_ms": 24.535,
+      "gbsr_search_ms": 464.78670000000005,
+      "total_auth_ms": 490.3177,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 67,
+      "zk_proof_ms": 22.716,
+      "gbsr_search_ms": 522.0374999999998,
+      "total_auth_ms": 545.4535,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 68,
+      "zk_proof_ms": 27.3739,
+      "gbsr_search_ms": 524.5796,
+      "total_auth_ms": 553.037,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 69,
+      "zk_proof_ms": 24.888,
+      "gbsr_search_ms": 541.5613000000002,
+      "total_auth_ms": 567.1969,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 70,
+      "zk_proof_ms": 24.0988,
+      "gbsr_search_ms": 512.3742000000002,
+      "total_auth_ms": 537.2999,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 71,
+      "zk_proof_ms": 24.2504,
+      "gbsr_search_ms": 476.01040000000006,
+      "total_auth_ms": 501.0174,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 72,
+      "zk_proof_ms": 27.1782,
+      "gbsr_search_ms": 500.7981999999997,
+      "total_auth_ms": 528.8296,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 73,
+      "zk_proof_ms": 27.6107,
+      "gbsr_search_ms": 512.5213,
+      "total_auth_ms": 540.859,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 74,
+      "zk_proof_ms": 27.2744,
+      "gbsr_search_ms": 524.9014000000002,
+      "total_auth_ms": 552.9444,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 75,
+      "zk_proof_ms": 23.0256,
+      "gbsr_search_ms": 516.6627,
+      "total_auth_ms": 540.4984,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 76,
+      "zk_proof_ms": 22.4054,
+      "gbsr_search_ms": 526.0040000000001,
+      "total_auth_ms": 549.0984,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 77,
+      "zk_proof_ms": 23.3033,
+      "gbsr_search_ms": 520.0221,
+      "total_auth_ms": 544.1636,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 78,
+      "zk_proof_ms": 36.4424,
+      "gbsr_search_ms": 529.9369999999999,
+      "total_auth_ms": 567.0585,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 79,
+      "zk_proof_ms": 25.9225,
+      "gbsr_search_ms": 539.0285000000001,
+      "total_auth_ms": 565.5673,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 80,
+      "zk_proof_ms": 26.464,
+      "gbsr_search_ms": 512.8741,
+      "total_auth_ms": 540.0667,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 81,
+      "zk_proof_ms": 22.5436,
+      "gbsr_search_ms": 568.1112,
+      "total_auth_ms": 591.4592,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 82,
+      "zk_proof_ms": 25.9952,
+      "gbsr_search_ms": 540.1496999999998,
+      "total_auth_ms": 566.834,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 83,
+      "zk_proof_ms": 24.2306,
+      "gbsr_search_ms": 530.0721,
+      "total_auth_ms": 555.3773,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 84,
+      "zk_proof_ms": 26.9291,
+      "gbsr_search_ms": 542.8204000000001,
+      "total_auth_ms": 570.545,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 85,
+      "zk_proof_ms": 30.9606,
+      "gbsr_search_ms": 506.0146000000001,
+      "total_auth_ms": 537.6593,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 86,
+      "zk_proof_ms": 24.8742,
+      "gbsr_search_ms": 546.7645999999999,
+      "total_auth_ms": 572.2889,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 87,
+      "zk_proof_ms": 24.2496,
+      "gbsr_search_ms": 501.52599999999995,
+      "total_auth_ms": 526.638,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 88,
+      "zk_proof_ms": 23.231,
+      "gbsr_search_ms": 497.2418000000002,
+      "total_auth_ms": 521.0758,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 89,
+      "zk_proof_ms": 25.0255,
+      "gbsr_search_ms": 499.19100000000003,
+      "total_auth_ms": 525.0172,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 90,
+      "zk_proof_ms": 24.6742,
+      "gbsr_search_ms": 471.33809999999994,
+      "total_auth_ms": 496.7986,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 91,
+      "zk_proof_ms": 25.0328,
+      "gbsr_search_ms": 532.8989999999999,
+      "total_auth_ms": 558.8864,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 92,
+      "zk_proof_ms": 24.9486,
+      "gbsr_search_ms": 500.60449999999986,
+      "total_auth_ms": 526.2903,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 93,
+      "zk_proof_ms": 26.5579,
+      "gbsr_search_ms": 512.5054000000001,
+      "total_auth_ms": 539.7448,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 94,
+      "zk_proof_ms": 26.9144,
+      "gbsr_search_ms": 508.1529,
+      "total_auth_ms": 536.0379,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 95,
+      "zk_proof_ms": 24.3566,
+      "gbsr_search_ms": 533.6785999999998,
+      "total_auth_ms": 558.9083,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 96,
+      "zk_proof_ms": 24.1982,
+      "gbsr_search_ms": 559.4531,
+      "total_auth_ms": 584.4374,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 97,
+      "zk_proof_ms": 24.2645,
+      "gbsr_search_ms": 539.3487,
+      "total_auth_ms": 564.3864,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 98,
+      "zk_proof_ms": 22.9049,
+      "gbsr_search_ms": 542.6057999999999,
+      "total_auth_ms": 566.3971,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 99,
+      "zk_proof_ms": 24.9103,
+      "gbsr_search_ms": 535.1951000000001,
+      "total_auth_ms": 560.9067,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 100,
+      "zk_proof_ms": 24.5895,
+      "gbsr_search_ms": 544.2479999999999,
+      "total_auth_ms": 569.6388,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 101,
+      "zk_proof_ms": 24.4183,
+      "gbsr_search_ms": 542.9028000000001,
+      "total_auth_ms": 567.9493,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 102,
+      "zk_proof_ms": 24.2618,
+      "gbsr_search_ms": 499.7519000000002,
+      "total_auth_ms": 524.781,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 103,
+      "zk_proof_ms": 24.8792,
+      "gbsr_search_ms": 523.4277,
+      "total_auth_ms": 548.9464,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 104,
+      "zk_proof_ms": 25.803,
+      "gbsr_search_ms": 497.1238000000001,
+      "total_auth_ms": 523.9183,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 105,
+      "zk_proof_ms": 25.1265,
+      "gbsr_search_ms": 481.4131000000002,
+      "total_auth_ms": 507.5638,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 106,
+      "zk_proof_ms": 24.6096,
+      "gbsr_search_ms": 509.49660000000006,
+      "total_auth_ms": 535.453,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 107,
+      "zk_proof_ms": 26.1701,
+      "gbsr_search_ms": 477.29040000000003,
+      "total_auth_ms": 504.4172,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 108,
+      "zk_proof_ms": 24.7016,
+      "gbsr_search_ms": 513.9940000000001,
+      "total_auth_ms": 539.6283,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 109,
+      "zk_proof_ms": 26.6992,
+      "gbsr_search_ms": 505.97990000000004,
+      "total_auth_ms": 533.5884,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 110,
+      "zk_proof_ms": 27.5026,
+      "gbsr_search_ms": 516.335,
+      "total_auth_ms": 544.584,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 111,
+      "zk_proof_ms": 24.5944,
+      "gbsr_search_ms": 516.5669999999998,
+      "total_auth_ms": 542.1139,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 112,
+      "zk_proof_ms": 25.3794,
+      "gbsr_search_ms": 565.4870999999999,
+      "total_auth_ms": 591.6373,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 113,
+      "zk_proof_ms": 25.5686,
+      "gbsr_search_ms": 543.5546999999999,
+      "total_auth_ms": 570.2402,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 114,
+      "zk_proof_ms": 31.8782,
+      "gbsr_search_ms": 539.7194000000002,
+      "total_auth_ms": 572.5726,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 115,
+      "zk_proof_ms": 24.494,
+      "gbsr_search_ms": 555.4038,
+      "total_auth_ms": 580.5543,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 116,
+      "zk_proof_ms": 23.4139,
+      "gbsr_search_ms": 540.967,
+      "total_auth_ms": 565.2172,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 117,
+      "zk_proof_ms": 23.8888,
+      "gbsr_search_ms": 533.0845000000002,
+      "total_auth_ms": 557.6864,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 118,
+      "zk_proof_ms": 26.282,
+      "gbsr_search_ms": 573.0228000000001,
+      "total_auth_ms": 600.1467,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 119,
+      "zk_proof_ms": 25.1642,
+      "gbsr_search_ms": 559.5740999999999,
+      "total_auth_ms": 585.3577,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 120,
+      "zk_proof_ms": 23.7863,
+      "gbsr_search_ms": 536.3984,
+      "total_auth_ms": 561.0734,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 121,
+      "zk_proof_ms": 23.5765,
+      "gbsr_search_ms": 558.0418000000002,
+      "total_auth_ms": 582.4295,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 122,
+      "zk_proof_ms": 22.1293,
+      "gbsr_search_ms": 537.9068000000002,
+      "total_auth_ms": 560.6367,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 123,
+      "zk_proof_ms": 23.2093,
+      "gbsr_search_ms": 541.1773,
+      "total_auth_ms": 565.2418,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 124,
+      "zk_proof_ms": 25.1498,
+      "gbsr_search_ms": 554.9771,
+      "total_auth_ms": 580.7722,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 125,
+      "zk_proof_ms": 22.4447,
+      "gbsr_search_ms": 550.0914999999999,
+      "total_auth_ms": 573.1734,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 126,
+      "zk_proof_ms": 28.6684,
+      "gbsr_search_ms": 558.3135000000001,
+      "total_auth_ms": 588.0279,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 127,
+      "zk_proof_ms": 23.5943,
+      "gbsr_search_ms": 512.0206999999999,
+      "total_auth_ms": 536.5118,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 128,
+      "zk_proof_ms": 25.3693,
+      "gbsr_search_ms": 521.2714000000001,
+      "total_auth_ms": 547.7784,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 129,
+      "zk_proof_ms": 25.2888,
+      "gbsr_search_ms": 566.837,
+      "total_auth_ms": 592.8866,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 130,
+      "zk_proof_ms": 23.9063,
+      "gbsr_search_ms": 534.4156,
+      "total_auth_ms": 558.9818,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 131,
+      "zk_proof_ms": 26.6364,
+      "gbsr_search_ms": 573.8407000000001,
+      "total_auth_ms": 601.0929,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 132,
+      "zk_proof_ms": 26.9063,
+      "gbsr_search_ms": 543.7967000000001,
+      "total_auth_ms": 571.6199,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 133,
+      "zk_proof_ms": 22.7629,
+      "gbsr_search_ms": 542.2036999999998,
+      "total_auth_ms": 565.7762,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 134,
+      "zk_proof_ms": 24.3259,
+      "gbsr_search_ms": 549.9626999999999,
+      "total_auth_ms": 575.07,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 135,
+      "zk_proof_ms": 25.8973,
+      "gbsr_search_ms": 535.7216999999999,
+      "total_auth_ms": 562.1811,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 136,
+      "zk_proof_ms": 25.2769,
+      "gbsr_search_ms": 549.1047,
+      "total_auth_ms": 575.2393,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 137,
+      "zk_proof_ms": 24.9372,
+      "gbsr_search_ms": 552.0197999999999,
+      "total_auth_ms": 578.0389,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 138,
+      "zk_proof_ms": 24.0102,
+      "gbsr_search_ms": 537.5216000000004,
+      "total_auth_ms": 562.3808,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 139,
+      "zk_proof_ms": 24.6707,
+      "gbsr_search_ms": 544.0842,
+      "total_auth_ms": 569.501,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 140,
+      "zk_proof_ms": 24.9493,
+      "gbsr_search_ms": 508.6182000000001,
+      "total_auth_ms": 534.7336,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 141,
+      "zk_proof_ms": 25.4509,
+      "gbsr_search_ms": 513.8041000000001,
+      "total_auth_ms": 539.9728,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 142,
+      "zk_proof_ms": 26.8368,
+      "gbsr_search_ms": 526.8254999999998,
+      "total_auth_ms": 554.5173,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 143,
+      "zk_proof_ms": 28.747,
+      "gbsr_search_ms": 518.0014,
+      "total_auth_ms": 548.039,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 144,
+      "zk_proof_ms": 26.9102,
+      "gbsr_search_ms": 477.9144000000001,
+      "total_auth_ms": 505.7746,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 145,
+      "zk_proof_ms": 25.3676,
+      "gbsr_search_ms": 496.7395000000001,
+      "total_auth_ms": 522.9424,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 146,
+      "zk_proof_ms": 25.2395,
+      "gbsr_search_ms": 497.8916,
+      "total_auth_ms": 523.7197,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 147,
+      "zk_proof_ms": 24.8938,
+      "gbsr_search_ms": 549.6240000000001,
+      "total_auth_ms": 575.2795,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 148,
+      "zk_proof_ms": 26.0998,
+      "gbsr_search_ms": 544.4327999999999,
+      "total_auth_ms": 571.3638,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 149,
+      "zk_proof_ms": 24.5431,
+      "gbsr_search_ms": 560.4983000000001,
+      "total_auth_ms": 585.7302,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 150,
+      "zk_proof_ms": 29.1806,
+      "gbsr_search_ms": 535.0015,
+      "total_auth_ms": 565.0337,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 151,
+      "zk_proof_ms": 25.7911,
+      "gbsr_search_ms": 553.4994000000002,
+      "total_auth_ms": 579.8718,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 152,
+      "zk_proof_ms": 27.7638,
+      "gbsr_search_ms": 480.3452999999999,
+      "total_auth_ms": 508.9111,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 153,
+      "zk_proof_ms": 25.2132,
+      "gbsr_search_ms": 539.8999,
+      "total_auth_ms": 565.944,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 154,
+      "zk_proof_ms": 25.5137,
+      "gbsr_search_ms": 509.8333000000002,
+      "total_auth_ms": 536.0765,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 155,
+      "zk_proof_ms": 42.1954,
+      "gbsr_search_ms": 495.0031,
+      "total_auth_ms": 537.946,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 156,
+      "zk_proof_ms": 25.6006,
+      "gbsr_search_ms": 518.2751,
+      "total_auth_ms": 544.7157,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 157,
+      "zk_proof_ms": 26.1332,
+      "gbsr_search_ms": 517.8038,
+      "total_auth_ms": 544.8514,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 158,
+      "zk_proof_ms": 36.5702,
+      "gbsr_search_ms": 452.02120000000014,
+      "total_auth_ms": 490.4923,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 159,
+      "zk_proof_ms": 26.3422,
+      "gbsr_search_ms": 534.6152000000003,
+      "total_auth_ms": 561.744,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 160,
+      "zk_proof_ms": 25.0436,
+      "gbsr_search_ms": 548.8709,
+      "total_auth_ms": 574.9434,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 161,
+      "zk_proof_ms": 25.7503,
+      "gbsr_search_ms": 571.0279000000002,
+      "total_auth_ms": 597.436,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 162,
+      "zk_proof_ms": 25.5634,
+      "gbsr_search_ms": 553.9816000000001,
+      "total_auth_ms": 580.1477,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 163,
+      "zk_proof_ms": 24.5546,
+      "gbsr_search_ms": 539.6106,
+      "total_auth_ms": 565.0365,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 164,
+      "zk_proof_ms": 24.8715,
+      "gbsr_search_ms": 557.9453,
+      "total_auth_ms": 583.5761,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 165,
+      "zk_proof_ms": 23.6947,
+      "gbsr_search_ms": 557.0393,
+      "total_auth_ms": 581.4087,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 166,
+      "zk_proof_ms": 24.5966,
+      "gbsr_search_ms": 576.8314999999999,
+      "total_auth_ms": 602.2453,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 167,
+      "zk_proof_ms": 24.346,
+      "gbsr_search_ms": 555.4383999999998,
+      "total_auth_ms": 580.4997,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 168,
+      "zk_proof_ms": 23.785,
+      "gbsr_search_ms": 532.1881,
+      "total_auth_ms": 556.8874,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 169,
+      "zk_proof_ms": 24.4157,
+      "gbsr_search_ms": 513.9352999999999,
+      "total_auth_ms": 539.2004,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 170,
+      "zk_proof_ms": 29.6194,
+      "gbsr_search_ms": 523.4141,
+      "total_auth_ms": 553.9484,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 171,
+      "zk_proof_ms": 24.6838,
+      "gbsr_search_ms": 562.0427,
+      "total_auth_ms": 587.4311,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 172,
+      "zk_proof_ms": 24.1406,
+      "gbsr_search_ms": 500.10229999999996,
+      "total_auth_ms": 524.982,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 173,
+      "zk_proof_ms": 24.1273,
+      "gbsr_search_ms": 559.1725999999999,
+      "total_auth_ms": 584.0507,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 174,
+      "zk_proof_ms": 23.3728,
+      "gbsr_search_ms": 535.5259000000001,
+      "total_auth_ms": 559.467,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 175,
+      "zk_proof_ms": 28.7824,
+      "gbsr_search_ms": 500.9342000000001,
+      "total_auth_ms": 530.517,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 176,
+      "zk_proof_ms": 21.3625,
+      "gbsr_search_ms": 547.6195000000001,
+      "total_auth_ms": 569.6748,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 177,
+      "zk_proof_ms": 21.9928,
+      "gbsr_search_ms": 550.658,
+      "total_auth_ms": 573.2743,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 178,
+      "zk_proof_ms": 22.7038,
+      "gbsr_search_ms": 516.4947000000001,
+      "total_auth_ms": 540.1543,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 179,
+      "zk_proof_ms": 23.5397,
+      "gbsr_search_ms": 523.7742000000001,
+      "total_auth_ms": 547.9296,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 180,
+      "zk_proof_ms": 24.7187,
+      "gbsr_search_ms": 533.1417999999999,
+      "total_auth_ms": 558.5263,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 181,
+      "zk_proof_ms": 23.8053,
+      "gbsr_search_ms": 514.2442999999998,
+      "total_auth_ms": 538.6694,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 182,
+      "zk_proof_ms": 24.859,
+      "gbsr_search_ms": 529.1103999999999,
+      "total_auth_ms": 554.6457,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 183,
+      "zk_proof_ms": 23.1621,
+      "gbsr_search_ms": 550.22,
+      "total_auth_ms": 574.0808,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 184,
+      "zk_proof_ms": 24.2084,
+      "gbsr_search_ms": 502.1868,
+      "total_auth_ms": 527.3348,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 185,
+      "zk_proof_ms": 24.6553,
+      "gbsr_search_ms": 486.2844000000001,
+      "total_auth_ms": 511.761,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 186,
+      "zk_proof_ms": 24.4885,
+      "gbsr_search_ms": 520.9040000000001,
+      "total_auth_ms": 546.1097,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 187,
+      "zk_proof_ms": 23.7313,
+      "gbsr_search_ms": 530.0147000000001,
+      "total_auth_ms": 554.5756,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 188,
+      "zk_proof_ms": 25.9848,
+      "gbsr_search_ms": 527.4181000000001,
+      "total_auth_ms": 554.1275,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 189,
+      "zk_proof_ms": 24.0322,
+      "gbsr_search_ms": 547.5515999999999,
+      "total_auth_ms": 572.2361,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 190,
+      "zk_proof_ms": 24.8724,
+      "gbsr_search_ms": 523.4775999999999,
+      "total_auth_ms": 549.0986,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 191,
+      "zk_proof_ms": 24.3337,
+      "gbsr_search_ms": 551.4653,
+      "total_auth_ms": 576.5536,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 192,
+      "zk_proof_ms": 23.5034,
+      "gbsr_search_ms": 532.7797,
+      "total_auth_ms": 556.984,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 193,
+      "zk_proof_ms": 24.1305,
+      "gbsr_search_ms": 546.0157999999999,
+      "total_auth_ms": 570.9368,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 194,
+      "zk_proof_ms": 23.6048,
+      "gbsr_search_ms": 539.5618999999999,
+      "total_auth_ms": 563.8464,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 195,
+      "zk_proof_ms": 22.7714,
+      "gbsr_search_ms": 485.06669999999997,
+      "total_auth_ms": 508.6144,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 196,
+      "zk_proof_ms": 23.4127,
+      "gbsr_search_ms": 548.4965,
+      "total_auth_ms": 572.9466,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 197,
+      "zk_proof_ms": 28.6236,
+      "gbsr_search_ms": 536.0703,
+      "total_auth_ms": 565.3513,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 198,
+      "zk_proof_ms": 24.3672,
+      "gbsr_search_ms": 542.8587,
+      "total_auth_ms": 567.8685,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 199,
+      "zk_proof_ms": 24.7001,
+      "gbsr_search_ms": 529.1469,
+      "total_auth_ms": 554.8017,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 200,
+      "zk_proof_ms": 24.5399,
+      "gbsr_search_ms": 564.4122,
+      "total_auth_ms": 589.9063,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 201,
+      "zk_proof_ms": 31.2934,
+      "gbsr_search_ms": 561.0603999999998,
+      "total_auth_ms": 593.2655,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 202,
+      "zk_proof_ms": 24.2008,
+      "gbsr_search_ms": 581.6501,
+      "total_auth_ms": 606.7956,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 203,
+      "zk_proof_ms": 26.1207,
+      "gbsr_search_ms": 552.1490000000001,
+      "total_auth_ms": 579.4623,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 204,
+      "zk_proof_ms": 46.164,
+      "gbsr_search_ms": 553.0031000000001,
+      "total_auth_ms": 599.8977,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 205,
+      "zk_proof_ms": 37.1774,
+      "gbsr_search_ms": 558.9873999999999,
+      "total_auth_ms": 598.224,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 206,
+      "zk_proof_ms": 26.9097,
+      "gbsr_search_ms": 568.0111999999999,
+      "total_auth_ms": 596.0773,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 207,
+      "zk_proof_ms": 33.2331,
+      "gbsr_search_ms": 553.4187,
+      "total_auth_ms": 587.6582,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 208,
+      "zk_proof_ms": 24.1649,
+      "gbsr_search_ms": 549.2826,
+      "total_auth_ms": 574.4364,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 209,
+      "zk_proof_ms": 24.8972,
+      "gbsr_search_ms": 535.1174000000001,
+      "total_auth_ms": 560.6752,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 210,
+      "zk_proof_ms": 23.6386,
+      "gbsr_search_ms": 537.9295999999999,
+      "total_auth_ms": 562.3945,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 211,
+      "zk_proof_ms": 25.9953,
+      "gbsr_search_ms": 553.2318000000001,
+      "total_auth_ms": 579.8931,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 212,
+      "zk_proof_ms": 25.0046,
+      "gbsr_search_ms": 547.5210999999999,
+      "total_auth_ms": 573.5564,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 213,
+      "zk_proof_ms": 24.1831,
+      "gbsr_search_ms": 546.482,
+      "total_auth_ms": 571.4294,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 214,
+      "zk_proof_ms": 24.5399,
+      "gbsr_search_ms": 570.729,
+      "total_auth_ms": 596.0315,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 215,
+      "zk_proof_ms": 26.5517,
+      "gbsr_search_ms": 552.4893,
+      "total_auth_ms": 579.6757,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 216,
+      "zk_proof_ms": 24.3783,
+      "gbsr_search_ms": 529.8821999999999,
+      "total_auth_ms": 555.037,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 217,
+      "zk_proof_ms": 22.3146,
+      "gbsr_search_ms": 533.8465000000001,
+      "total_auth_ms": 557.0083,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 218,
+      "zk_proof_ms": 25.1182,
+      "gbsr_search_ms": 525.925,
+      "total_auth_ms": 551.6281,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 219,
+      "zk_proof_ms": 24.815,
+      "gbsr_search_ms": 510.5752,
+      "total_auth_ms": 536.4114,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 220,
+      "zk_proof_ms": 24.7359,
+      "gbsr_search_ms": 537.0342,
+      "total_auth_ms": 562.6676,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 221,
+      "zk_proof_ms": 24.0305,
+      "gbsr_search_ms": 532.2867000000001,
+      "total_auth_ms": 557.0892,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 222,
+      "zk_proof_ms": 24.3556,
+      "gbsr_search_ms": 545.3394000000001,
+      "total_auth_ms": 570.4659,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 223,
+      "zk_proof_ms": 23.5343,
+      "gbsr_search_ms": 529.6753,
+      "total_auth_ms": 554.0555,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 224,
+      "zk_proof_ms": 22.7554,
+      "gbsr_search_ms": 555.3945000000002,
+      "total_auth_ms": 578.8583,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 225,
+      "zk_proof_ms": 23.358,
+      "gbsr_search_ms": 542.4878999999999,
+      "total_auth_ms": 566.92,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 226,
+      "zk_proof_ms": 26.1466,
+      "gbsr_search_ms": 489.796,
+      "total_auth_ms": 516.7164,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 227,
+      "zk_proof_ms": 23.0497,
+      "gbsr_search_ms": 542.1670999999999,
+      "total_auth_ms": 566.0315,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 228,
+      "zk_proof_ms": 23.0564,
+      "gbsr_search_ms": 552.4629999999997,
+      "total_auth_ms": 576.2575,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 229,
+      "zk_proof_ms": 23.0282,
+      "gbsr_search_ms": 528.7946999999999,
+      "total_auth_ms": 552.4943,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 230,
+      "zk_proof_ms": 22.5734,
+      "gbsr_search_ms": 531.8199,
+      "total_auth_ms": 555.0943,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 231,
+      "zk_proof_ms": 25.5613,
+      "gbsr_search_ms": 539.4284,
+      "total_auth_ms": 565.8416,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 232,
+      "zk_proof_ms": 23.8835,
+      "gbsr_search_ms": 527.4221000000001,
+      "total_auth_ms": 552.191,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 233,
+      "zk_proof_ms": 24.1,
+      "gbsr_search_ms": 533.3122,
+      "total_auth_ms": 558.1131,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 234,
+      "zk_proof_ms": 23.4778,
+      "gbsr_search_ms": 548.568,
+      "total_auth_ms": 572.837,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 235,
+      "zk_proof_ms": 26.3641,
+      "gbsr_search_ms": 526.5955,
+      "total_auth_ms": 553.7673,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 236,
+      "zk_proof_ms": 23.7509,
+      "gbsr_search_ms": 518.6160000000001,
+      "total_auth_ms": 543.0129,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 237,
+      "zk_proof_ms": 23.8447,
+      "gbsr_search_ms": 505.30880000000025,
+      "total_auth_ms": 529.8643,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 238,
+      "zk_proof_ms": 23.8142,
+      "gbsr_search_ms": 482.5418,
+      "total_auth_ms": 507.0713,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 239,
+      "zk_proof_ms": 28.0924,
+      "gbsr_search_ms": 502.1125999999999,
+      "total_auth_ms": 530.9585,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 240,
+      "zk_proof_ms": 26.4645,
+      "gbsr_search_ms": 536.5143,
+      "total_auth_ms": 563.9925,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 241,
+      "zk_proof_ms": 24.7817,
+      "gbsr_search_ms": 509.9167,
+      "total_auth_ms": 535.7397,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 242,
+      "zk_proof_ms": 24.5329,
+      "gbsr_search_ms": 563.8812,
+      "total_auth_ms": 589.0954,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 243,
+      "zk_proof_ms": 22.8817,
+      "gbsr_search_ms": 533.3733000000001,
+      "total_auth_ms": 556.9471,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 244,
+      "zk_proof_ms": 25.5004,
+      "gbsr_search_ms": 537.8538000000001,
+      "total_auth_ms": 564.2284,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 245,
+      "zk_proof_ms": 26.0318,
+      "gbsr_search_ms": 527.6512,
+      "total_auth_ms": 554.5331,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 246,
+      "zk_proof_ms": 32.9428,
+      "gbsr_search_ms": 521.0007999999999,
+      "total_auth_ms": 554.57,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 247,
+      "zk_proof_ms": 24.5237,
+      "gbsr_search_ms": 549.3992999999999,
+      "total_auth_ms": 574.5971,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 248,
+      "zk_proof_ms": 16.1628,
+      "gbsr_search_ms": 424.95319999999987,
+      "total_auth_ms": 441.7186,
+      "resonance_index": 10,
+      "success": true
+    },
+    {
+      "device_index": 249,
+      "zk_proof_ms": 16.2743,
+      "gbsr_search_ms": 425.19309999999996,
+      "total_auth_ms": 442.0746,
+      "resonance_index": 10,
+      "success": true
+    }
+  ]
+}
