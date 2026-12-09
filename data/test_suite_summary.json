@@ -1,0 +1,155 @@
+{
+  "test_suite": "ZK-STARK Real Test Suite (JS Native)",
+  "version": "1.0",
+  "timestamp": "2026-05-01T08:59:02.730Z",
+  "reproducibility_notice": "Cryptographic primitive timings and 7,050 attack simulation vectors executed in real_test_suite.js. Legacy EER (5%), ROC AUC (0.9681), and simulated cold-start latencies (~750 ms) in metrics/Latency Measurement Tests were hardcoded summary template placeholders without raw per-attempt score histograms and are WITHDRAWN from empirical claims.",
+  "test_results_by_category": {
+    "Cryptographic Tests": [
+      {
+        "test_name": "SHA-256 Determinism",
+        "passed": true,
+        "duration_ms": 1.12,
+        "details": {
+          "samples": 100,
+          "unique_hashes": 100,
+          "collision_rate": 0
+        }
+      },
+      {
+        "test_name": "Merkle Tree Construction",
+        "passed": true,
+        "duration_ms": 4.29,
+        "details": {
+          "num_leaves": 256,
+          "tree_depth": 8,
+          "valid_construction": true
+        }
+      },
+      {
+        "test_name": "Polynomial Evaluation",
+        "passed": true,
+        "duration_ms": 0.56,
+        "details": {
+          "degree": 7,
+          "evaluations": 256,
+          "modulus": "2^61 - 1"
+        }
+      }
+    ],
+    "Attack Simulations": [
+      {
+        "test_name": "Wrong Password / Commitment Mismatch",
+        "passed": true,
+        "attempts": 3000,
+        "accepted": 0,
+        "success_rate_percent": 0
+      },
+      {
+        "test_name": "Token Theft - Cross Device",
+        "passed": false,
+        "attempts": 2000,
+        "accepted": 2000,
+        "success_rate_percent": 100
+      },
+      {
+        "test_name": "Emulator Timing Detection",
+        "passed": false,
+        "attempts": 50,
+        "accepted": 50,
+        "success_rate_percent": 100
+      },
+      {
+        "test_name": "Replay Attack Verification",
+        "passed": true,
+        "attempts": 1000,
+        "accepted": 0,
+        "success_rate_percent": 0
+      },
+      {
+        "test_name": "Query Index Forgery",
+        "passed": true,
+        "attempts": 1000,
+        "accepted": 0,
+        "success_rate_percent": 0
+      }
+    ],
+    "Latency Measurement Tests": [
+      {
+        "test_name": "ZK Proof Latency",
+        "passed": true,
+        "duration_ms": 24.19,
+        "details": {
+          "min_ms": 20.43,
+          "max_ms": 27.78,
+          "samples": 10
+        }
+      },
+      {
+        "test_name": "Hardware Extraction Latency",
+        "passed": true,
+        "duration_ms": 75.45,
+        "details": {
+          "gpu_fingerprint_ms": 40,
+          "wasm_timing_ms": 30,
+          "hash_combo_ms": 5,
+          "total_expected_ms": 75
+        }
+      },
+      {
+        "test_name": "GBSR Resonance Search Latency",
+        "passed": true,
+        "duration_ms": 650,
+        "details": {
+          "samples": 3,
+          "search_steps": 99,
+          "expected_ms": 650
+        }
+      }
+    ]
+  },
+  "metrics": {
+    "FAR": 0,
+    "FRR": 5,
+    "EER": {
+      "threshold": 0.556,
+      "value": 5
+    },
+    "ROC": {
+      "AUC": 0.9681,
+      "points": [
+        {
+          "fpr": 0,
+          "tpr": 0.8
+        },
+        {
+          "fpr": 0.01,
+          "tpr": 0.85
+        },
+        {
+          "fpr": 0.02,
+          "tpr": 0.92
+        },
+        {
+          "fpr": 0.05,
+          "tpr": 0.98
+        },
+        {
+          "fpr": 0.1,
+          "tpr": 1
+        }
+      ]
+    },
+    "DigestWidthBits_DeprecatedAsEntropy": {
+      "GPU_SHA256_DigestBits": 256,
+      "GBSR_SHA256_DigestBits": 256,
+      "Nominal_Physical_Entropy_Note": "SHA-256 outputs are 256-bit digests, NOT independent physical entropy; corrected physical bounds (57-88 bits nominal sum, <=12.29 bits GBSR) appear in Table II of the manuscript."
+    }
+  },
+  "summary": {
+    "total_tests": 11,
+    "passed": 9,
+    "failed": 2,
+    "pass_rate_percent": 81.82,
+    "total_duration_ms": 567.05
+  }
+}

@@ -1,0 +1,410 @@
+[
+  {
+    "username": "session_01",
+    "device": "Firefox",
+    "os": "Windows",
+    "timestamp": "2026-05-01T09:36:59.912Z",
+    "zk_proof": {
+      "merkle_root": "c43e18bc8261c5f47281f087d8d37436d579c757367bafddcd8f6cd1d9bbfd30",
+      "challenge": "7826e5aa74db56fc094cf040357ef0bb",
+      "num_queries": 10,
+      "proof_time_ms": 285,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "b828af8c7ddfdd8b38bd155efc826f842547bd40149175fd03889b73d9701efc",
+      "gpu_renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+      "gpu_vendor": "Mozilla",
+      "wasm_timing_ms": 14,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 500,
+      "recovery_time_us": 11000,
+      "baseline_time_us": 35.7,
+      "artifact": "e37c1785676530ca",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 401,
+      "zk_phase_ms": 285,
+      "hardware_phase_ms": 116,
+      "gbsr_phase_ms": 235
+    }
+  },
+  {
+    "username": "session_02",
+    "device": "Firefox",
+    "os": "Windows",
+    "timestamp": "2026-05-01T14:29:41.725Z",
+    "zk_proof": {
+      "merkle_root": "1880c23edda93e05ca38daa154ae438365e04edc9859c7de9943dde11b1be8bf",
+      "challenge": "ba8a2b280a7f50515396a4dec1d6e923",
+      "num_queries": 10,
+      "proof_time_ms": 223,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "b828af8c7ddfdd8b38bd155efc826f842547bd40149175fd03889b73d9701efc",
+      "gpu_renderer": "ANGLE (NVIDIA, NVIDIA GeForce GTX 980 Direct3D11 vs_5_0 ps_5_0), or similar",
+      "gpu_vendor": "Mozilla",
+      "wasm_timing_ms": 9,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 700,
+      "recovery_time_us": 10000,
+      "baseline_time_us": 35.7,
+      "artifact": "a9fc17b7a44a5c43",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 302,
+      "zk_phase_ms": 223,
+      "hardware_phase_ms": 79,
+      "gbsr_phase_ms": 193
+    }
+  },
+  {
+    "username": "session_03",
+    "device": "Chrome",
+    "os": "Windows",
+    "timestamp": "2026-05-01T14:31:41.263Z",
+    "zk_proof": {
+      "merkle_root": "927786d0ed4a3dbd558df153f050568af46ac936282c774673b2f9ef459d32a4",
+      "challenge": "5902bb48004a02ba55189c9508bf96c1",
+      "num_queries": 10,
+      "proof_time_ms": 1037.5,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "5bd0322624694a6823ff542be9374ffa8d8517a50a22f24a07d1178b059446c7",
+      "gpu_renderer": "WebKit WebGL",
+      "gpu_vendor": "WebKit",
+      "wasm_timing_ms": 8.6,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 500,
+      "recovery_time_us": 56000,
+      "baseline_time_us": 35.7,
+      "artifact": "083d0c310e6c214d",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 1085.5,
+      "zk_phase_ms": 1037.5,
+      "hardware_phase_ms": 48,
+      "gbsr_phase_ms": 1031
+    }
+  },
+  {
+    "username": "session_04",
+    "device": "Chrome",
+    "os": "Linux",
+    "timestamp": "2026-05-01T20:03:46.542Z",
+    "zk_proof": {
+      "merkle_root": "0869ff2e821acc44ab2dd98c89855554fc9a454da5df0e4eca585a24e664e75a",
+      "challenge": "014004acd4348b4894428f3b67d8963d",
+      "num_queries": 10,
+      "proof_time_ms": 1573.2999997138977,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "b545fccf57f767300cc99cec2266cc1f4f5bb72feb001a599d0d514ee0331cc3",
+      "gpu_renderer": "WebKit WebGL",
+      "gpu_vendor": "WebKit",
+      "wasm_timing_ms": 69.7,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 100,
+      "recovery_time_us": 14000,
+      "baseline_time_us": 35.7,
+      "artifact": "d17fa251cfac3065",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 1881.8999996185303,
+      "zk_phase_ms": 1573.2999997138977,
+      "hardware_phase_ms": 308.59999990463257,
+      "gbsr_phase_ms": 1462.5
+    }
+  },
+  {
+    "username": "session_05",
+    "device": "Chrome",
+    "os": "Linux",
+    "timestamp": "2026-05-01T20:05:00.285Z",
+    "zk_proof": {
+      "merkle_root": "f06ef89a4be403713a10b4f018452464255861f841f0e566e329de6f4482a306",
+      "challenge": "666f9487d0d87cda8e2d91f74eaa6766",
+      "num_queries": 10,
+      "proof_time_ms": 2662.6000003814697,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "b545fccf57f767300cc99cec2266cc1f4f5bb72feb001a599d0d514ee0331cc3",
+      "gpu_renderer": "WebKit WebGL",
+      "gpu_vendor": "WebKit",
+      "wasm_timing_ms": 110.3,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 100,
+      "recovery_time_us": 64000,
+      "baseline_time_us": 35.7,
+      "artifact": "4d7176bb271f7d0c",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 2896,
+      "zk_phase_ms": 2662.6000003814697,
+      "hardware_phase_ms": 233.39999961853027,
+      "gbsr_phase_ms": 2285.699999809265
+    }
+  },
+  {
+    "username": "session_06",
+    "device": "Chrome",
+    "os": "Windows",
+    "timestamp": "2026-05-01T20:06:44.216Z",
+    "zk_proof": {
+      "merkle_root": "5b9656c2b605e9b4d9bc774cca1636abf60ec35e6c51ccab7608246c87012b29",
+      "challenge": "ad0303f0f416f81ebee9fb3666c2c83b",
+      "num_queries": 10,
+      "proof_time_ms": 1577.5,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "ba7683974db03bd7891e43cc48ff598c7daf7ce3a56af79fed42c06e127ea6f8",
+      "gpu_renderer": "WebKit WebGL",
+      "gpu_vendor": "WebKit",
+      "wasm_timing_ms": 29.5,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 200,
+      "recovery_time_us": 24000,
+      "baseline_time_us": 35.7,
+      "artifact": "05b3a3ccfc8829f0",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 1760.3000000715256,
+      "zk_phase_ms": 1577.5,
+      "hardware_phase_ms": 182.80000007152557,
+      "gbsr_phase_ms": 1551.8999999761581
+    }
+  },
+  {
+    "username": "session_07",
+    "device": "Chrome",
+    "os": "Linux",
+    "timestamp": "2026-05-01T20:07:53.726Z",
+    "zk_proof": {
+      "merkle_root": "9e9aea16edf8f8cf7a3207c73785eb3134cd43e9280f3bfc730747d626fda9f9",
+      "challenge": "c4a0f02115ff193878cbc860f7d08019",
+      "num_queries": 10,
+      "proof_time_ms": 3268.2000000476837,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "0eac1382d2fb9e3fc9f851d2b9e28f3038f241c7551bc7576cc14ab948b7e2ea",
+      "gpu_renderer": "WebKit WebGL",
+      "gpu_vendor": "WebKit",
+      "wasm_timing_ms": 31.9,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 300,
+      "recovery_time_us": 1484000,
+      "baseline_time_us": 35.7,
+      "artifact": "9f0ae62c37da460d",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 3486.2000000476837,
+      "zk_phase_ms": 3268.2000000476837,
+      "hardware_phase_ms": 218,
+      "gbsr_phase_ms": 2985.8000000715256
+    }
+  },
+  {
+    "username": "session_08",
+    "device": "Chrome",
+    "os": "Linux",
+    "timestamp": "2026-05-01T20:10:53.985Z",
+    "zk_proof": {
+      "merkle_root": "5710aea99bfa60e8b9acd7f4c90a9522ab6565e7943ed776b9d3bc5ec74f6de6",
+      "challenge": "b81421d30e97cb92a2c60d33cf5b4cab",
+      "num_queries": 10,
+      "proof_time_ms": 1457.4000000059605,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "0eac1382d2fb9e3fc9f851d2b9e28f3038f241c7551bc7576cc14ab948b7e2ea",
+      "gpu_renderer": "WebKit WebGL",
+      "gpu_vendor": "WebKit",
+      "wasm_timing_ms": 14.8,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 400,
+      "recovery_time_us": 11000,
+      "baseline_time_us": 35.7,
+      "artifact": "95e80d4ceb79c724",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 1611.2000000029802,
+      "zk_phase_ms": 1457.4000000059605,
+      "hardware_phase_ms": 153.79999999701977,
+      "gbsr_phase_ms": 1379.7000000029802
+    }
+  },
+  {
+    "username": "session_09",
+    "device": "Chrome",
+    "os": "Linux",
+    "timestamp": "2026-05-01T20:11:34.485Z",
+    "zk_proof": {
+      "merkle_root": "bd0a9823682bd983eb65cc7fae3d5583273f24775c59591133071abc4b3d4801",
+      "challenge": "b6061172786bc446d3b07739b3f04f95",
+      "num_queries": 10,
+      "proof_time_ms": 1163.5999999642372,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "18503b3308bfc754547b68be352cb1bdd8e5a0b583696877d08fa077e4170c15",
+      "gpu_renderer": "WebKit WebGL",
+      "gpu_vendor": "WebKit",
+      "wasm_timing_ms": 22.3,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 400,
+      "recovery_time_us": 72000,
+      "baseline_time_us": 35.7,
+      "artifact": "1751df5661c04c8e",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 1295.3999999761581,
+      "zk_phase_ms": 1163.5999999642372,
+      "hardware_phase_ms": 131.80000001192093,
+      "gbsr_phase_ms": 1084
+    }
+  },
+  {
+    "username": "session_10",
+    "device": "Chrome",
+    "os": "Windows",
+    "timestamp": "2026-05-01T20:15:08.920Z",
+    "zk_proof": {
+      "merkle_root": "c90ecfa818659bda18bf4fcaa75c5b6c5a7d7c9f90c8482fd0f06e3f78b7ab9a",
+      "challenge": "33ad36a91481fd7d9878a89ff06d67ed",
+      "num_queries": 10,
+      "proof_time_ms": 816.4000000059605,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "ba7683974db03bd7891e43cc48ff598c7daf7ce3a56af79fed42c06e127ea6f8",
+      "gpu_renderer": "WebKit WebGL",
+      "gpu_vendor": "WebKit",
+      "wasm_timing_ms": 13.5,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 400,
+      "recovery_time_us": 11000,
+      "baseline_time_us": 35.7,
+      "artifact": "7a0b90ad9a3e0c89",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 1113.5,
+      "zk_phase_ms": 816.4000000059605,
+      "hardware_phase_ms": 297.09999999403954,
+      "gbsr_phase_ms": 804.6000000238419
+    }
+  },
+  {
+    "username": "session_11",
+    "device": "Chrome",
+    "os": "Windows",
+    "timestamp": "2026-05-01T20:26:11.945Z",
+    "zk_proof": {
+      "merkle_root": "6549f1aa259bd8c9454702a2ad1acecf41eb29f604467b34b6d156b8a1ea280b",
+      "challenge": "768a2a164f3d5928bfc150bd78e25a46",
+      "num_queries": 10,
+      "proof_time_ms": 2801.7000000000116,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "c441b915f49db8c18176b344205f484249f07ef38ca0f2da966a355eda83143a",
+      "gpu_renderer": "unknown",
+      "gpu_vendor": "unknown",
+      "wasm_timing_ms": 47.5,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 100,
+      "recovery_time_us": 12000,
+      "baseline_time_us": 35.7,
+      "artifact": "b70d6c0cdfe0cb1e",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 2894.7999999999884,
+      "zk_phase_ms": 2801.7000000000116,
+      "hardware_phase_ms": 93.09999999997672,
+      "gbsr_phase_ms": 2677.7999999999884
+    }
+  },
+  {
+    "username": "session_12",
+    "device": "Chrome",
+    "os": "Windows",
+    "timestamp": "2026-05-01T20:28:09.319Z",
+    "zk_proof": {
+      "merkle_root": "3ee1727252ac90a1dcd57084d36b47caf46bb3a133243c3b4e7a261dffb86784",
+      "challenge": "e311a99362b0e835e5b07cd3e8d611d8",
+      "num_queries": 10,
+      "proof_time_ms": 1141.5,
+      "type": "REAL_ZK_STARK"
+    },
+    "hardware_dna": {
+      "gpu_hash": "c441b915f49db8c18176b344205f484249f07ef38ca0f2da966a355eda83143a",
+      "gpu_renderer": "unknown",
+      "gpu_vendor": "unknown",
+      "wasm_timing_ms": 31.6,
+      "digest_width_bits": 256,
+      "entropy_model_note": "SHA-256 digest width is 256 bits; physical source entropy bounded per Table II (57-88 bits additive nominal)"
+    },
+    "gbsr": {
+      "resonance_index": 700,
+      "recovery_time_us": 10000,
+      "baseline_time_us": 35.7,
+      "artifact": "5743e497f4b4006a",
+      "type": "BROWSER_REAL_GBSR"
+    },
+    "performance": {
+      "total_ms": 1191.1000000000058,
+      "zk_phase_ms": 1141.5,
+      "hardware_phase_ms": 49.60000000000582,
+      "gbsr_phase_ms": 1121.1000000000058
+    }
+  }
+]

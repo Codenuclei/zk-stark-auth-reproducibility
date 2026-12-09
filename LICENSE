@@ -1,0 +1,32 @@
+ACADEMIC PEER-REVIEW AND REPRODUCIBILITY EVALUATION LICENSE
+Copyright (c) 2026 Sarvesh Chopra, Amritpal Singh, and Abhishek Ghosh. All Rights Reserved.
+
+1. Scope and Permitted Use
+Permission is hereby granted solely to the Editorial Board and designated Peer Reviewers
+of Frontiers in Computer Science (Section: Mobile and Ubiquitous Computing) evaluating the
+manuscript ("ZK-STARK Hardware-Bound Authentication System") to view and locally execute
+the verification scripts, anonymized datasets, and specifications contained in this
+repository strictly for non-commercial scholarly peer-review and verification of the
+results reported in the manuscript.
+
+2. Prohibited Uses (No Commercial, Derivative, or Production Rights Granted)
+Except as expressly permitted in Section 1 for peer-review evaluation, all other rights
+are strictly reserved by the Authors. No person, organization, or automated system may:
+  (a) use, reproduce, distribute, publish, display, or perform any portion of this
+      repository for commercial, enterprise, SaaS, or competitive purposes;
+  (b) modify, adapt, translate, reverse-engineer for commercial cloning, or create
+      derivative software, cryptographic libraries, benchmarks, or products;
+  (c) sublicense, sell, rent, lease, or transfer rights to any third party;
+  (d) ingest or use any code, specification, figure, or dataset herein to train,
+      fine-tune, or evaluate external commercial machine-learning models or datasets; or
+  (e) deploy any scripts or models herein in production or adversarial bypass tooling.
+
+3. Reservation of Intellectual Property & Proprietary Code
+Full-stack client/server application code, production Rust/WASM modules, and underlying
+patents/inventions remain the exclusive intellectual property of the Authors and Lovely
+Professional University and are excluded from this repository. Any use beyond Section 1
+requires prior signed written authorization from the Authors.
+
+4. Disclaimer
+THIS MATERIAL IS PROVIDED "AS IS" WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED,
+INCLUDING MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, OR NON-INFRINGEMENT.

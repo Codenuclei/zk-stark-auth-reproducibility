@@ -1,0 +1,5 @@
+*.class
+__pycache__/
+*.pyc
+figures/out_figures/
+out_figures/
