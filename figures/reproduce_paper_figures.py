@@ -90,27 +90,25 @@ fig2, ax2 = plt.subplots(figsize=(7.6, 5.2), dpi=300)
 fig2.patch.set_facecolor('white')
 ax2.set_facecolor('white')
 
-x = [0, 1, 2, 3]
+x = [0, 1, 2]
 xlabels = [
-    "Empirical M = 25\nPair 95% CP UCB\n(0/300 pairs)",
     "Parametric Beta\nSynthetic Model\n(11.6 bits)",
     "BWTS Uniform\nBin Floor\n(No 2⁻³² hash factor)",
     "Composite Bound*\n(Theoretical Independence\nIllustration)"
 ]
 
 # Upright bars: -log10(P) (higher = rarer collision / stronger bound)
-heights_base = [1.91, 3.49, 3.70, 20.9]
-colors = ['#dc2626', '#d97706', '#7c3aed', '#1e3a8a']
+heights_base = [3.49, 3.70, 20.9]
+colors = ['#d97706', '#7c3aed', '#1e3a8a']
 
-bars = ax2.bar(x, heights_base, width=0.52, color=colors, edgecolor='#0f172a', linewidth=1.1, zorder=3)
+bars = ax2.bar(x, heights_base, width=0.48, color=colors, edgecolor='#0f172a', linewidth=1.1, zorder=3)
 # Stacked upper hatched band for Composite Bound (20.9 -> 30.2)
-ax2.bar([3], [30.2 - 20.9], bottom=[20.9], width=0.52, color='#93c5fd', edgecolor='#0f172a', hatch='///', linewidth=1.1, zorder=3)
+ax2.bar([2], [30.2 - 20.9], bottom=[20.9], width=0.48, color='#93c5fd', edgecolor='#0f172a', hatch='///', linewidth=1.1, zorder=3)
 
 annots = [
-    (0, 1.91 + 0.9, "P ≤ 1.22 × 10⁻²\n(−log₁₀ P = 1.91)"),
-    (1, 3.49 + 0.9, "P = 3.23 × 10⁻⁴\n(−log₁₀ P = 3.49)"),
-    (2, 3.70 + 0.9, "P = 2.00 × 10⁻⁴ (1/5,000)\n(−log₁₀ P = 3.70)"),
-    (3, 30.2 + 0.9, "2⁻⁶⁹·³ to 2⁻¹⁰⁰·³\n(−log₁₀ P = 20.9 to 30.2)")
+    (0, 3.49 + 0.9, "P = 3.23 × 10⁻⁴\n(−log₁₀ P = 3.49)"),
+    (1, 3.70 + 0.9, "P = 2.00 × 10⁻⁴ (1/5,000)\n(−log₁₀ P = 3.70)"),
+    (2, 30.2 + 0.9, "2⁻⁶⁹·³ to 2⁻¹⁰⁰·³\n(−log₁₀ P = 20.9 to 30.2)")
 ]
 for xi, yi, txt in annots:
     ax2.text(xi, yi, txt, ha='center', va='bottom', fontsize=8.8, fontweight='bold', color='#0f172a',
@@ -121,7 +119,7 @@ ax2.set_xticklabels(xlabels, fontsize=9.0)
 ax2.set_ylim(0, 37.5)
 ax2.set_yticks([0, 5, 10, 15, 20, 25, 30, 35])
 ax2.set_ylabel("Collision Resistance, −log₁₀(P)  [Higher = Rarer]", fontsize=10.2, fontweight='bold')
-ax2.set_title("Corrected Cross-Device Collision Probability Bounds (−log₁₀ P)", fontsize=11.8, fontweight='bold', pad=10)
+ax2.set_title("Corrected Analytical Collision Probability Bounds (−log₁₀ P)", fontsize=11.8, fontweight='bold', pad=10)
 ax2.axhline(0, color='#0f172a', linewidth=1.1)
 ax2.grid(axis='y', linestyle='--', alpha=0.45, zorder=0)
 ax2.spines['top'].set_visible(False)
@@ -129,7 +127,7 @@ ax2.spines['right'].set_visible(False)
 
 fig2.text(0.5, -0.02,
           "*Theoretical Independence Illustration only; assumes uncorrelated WebGL (32–48b), WASM (20–30b),\n"
-          "Platform (5–10b), & GBSR (≤ 12.29b). Invalid 10⁻⁷⁷/10⁻¹⁵⁴ claims retired.",
+          "Platform (5–10b), & BWTS (≤ 12.29b). Invalid 10⁻⁷⁷/10⁻¹⁵⁴ and unverified M=25 claims retired.",
           ha='center', va='top', fontsize=8.2, color='#475569')
 
 plt.tight_layout()
@@ -175,7 +173,7 @@ ax.set_xlim(0, 10)
 ax.set_ylim(0, 10.6)
 ax.axis('off')
 
-ax.text(5, 10.35, "Hardened Registration Flow", ha='center', va='center', fontsize=12.5, fontweight='bold')
+ax.text(5, 10.35, "Target Hardened Registration Architecture (Post-Audit Spec)", ha='center', va='center', fontsize=11.5, fontweight='bold')
 
 # Lifelines
 lx = [1.5, 5.0, 8.5]
@@ -189,10 +187,10 @@ draw_box(ax, 7.25, 9.3, 2.5, 0.72, "Auth Server\n(Verifier + DB)", '#fff7ed', '#
 draw_arrow(ax, 1.5, 8.85, 5.0, 8.85, "1. Submit {username, w}", fs=8.8)
 
 draw_box(ax, 1.65, 6.9, 6.7, 1.55,
-         "Layer 1: One-Way Davies-Meyer Tag\n"
+         "Layer 1 (Spec): One-Way Davies-Meyer Tag\n"
          "• Sample 128-bit salt$_u$; derive $s = H(\\mathrm{salt}_u \\parallel w)\\ \\mathrm{mod}\\ p$\n"
-         "• $y_{\\mathrm{pub}} = \\mathrm{MiMC17}^{31}(s) + s\\ \\mathrm{mod}\\ p$ ($w, s$ stay client-side)",
-         '#fef9c3', '#ca8a04', fs=8.5)
+         "• $y_{\\mathrm{pub}} = \\mathrm{MiMC17}^{31}(s) + s\\ \\mathrm{mod}\\ p$ (Java ref only)",
+         '#fef9c3', '#ca8a04', fs=8.4)
 
 draw_box(ax, 1.65, 5.0, 6.7, 1.55,
          "Layers 2 & 3: Hardware DNA & BWTS Baseline\n"
@@ -201,16 +199,16 @@ draw_box(ax, 1.65, 5.0, 6.7, 1.55,
          '#e0f2fe', '#0284c7', fs=8.5)
 
 draw_box(ax, 1.65, 3.65, 6.7, 1.0,
-         "Local Sealing: 600k-iter PBKDF2-SHA256 → AES-256-GCM\n"
-         "(Sealed in IndexedDB; zero token storage in localStorage)",
-         '#f1f5f9', '#475569', fs=8.4)
+         "Implemented in Proto: 600k PBKDF2 → AES-256-GCM\n"
+         "(Credentials sealed in IndexedDB; session token in localStorage)",
+         '#f1f5f9', '#475569', fs=8.0)
 
 draw_box(ax, 1.85, 2.85, 6.3, 0.48, "TLS 1.3 Channel", '#dcfce7', '#16a34a', fs=9.2, bold=True)
 
 draw_arrow(ax, 5.0, 2.45, 8.5, 2.45, "2. Enroll {user, salt$_u$, $y_{\\mathrm{pub}}$, $H_{\\mathrm{DNA}}$, $v_{\\mathrm{base}}$}", fs=8.2)
 draw_box(ax, 6.55, 1.25, 3.2, 0.92,
-         "Store & Pin Profile\n• Persist public tuple\n• Reject schema duplicates",
-         '#fff7ed', '#ea580c', fs=8.3)
+         "Target Pinning Policy\n• Persist public tuple\n• Reject on GPU change",
+         '#fff7ed', '#ea580c', fs=8.2)
 draw_arrow(ax, 8.5, 0.92, 5.0, 0.92, "3. Registered ACK", style='--', color='#16a34a', fs=8.6)
 draw_arrow(ax, 5.0, 0.48, 1.5, 0.48, "4. Complete", style='--', color='#16a34a', fs=8.6)
 
@@ -228,7 +226,7 @@ ax.set_xlim(0, 10)
 ax.set_ylim(0, 11.2)
 ax.axis('off')
 
-ax.text(5, 10.95, "Hardened Login & Continuous Heartbeat Flow", ha='center', va='center', fontsize=12.0, fontweight='bold')
+ax.text(5, 10.95, "Target Login & Heartbeat Architecture (Post-Audit Spec)", ha='center', va='center', fontsize=11.2, fontweight='bold')
 
 for x in lx:
     ax.plot([x, x], [0.5, 9.85], linestyle='--', color='#64748b', lw=1.1, zorder=1)
@@ -242,11 +240,11 @@ draw_arrow(ax, 5.0, 8.95, 8.5, 8.95, "2. AuthInit(username)", fs=8.6)
 draw_arrow(ax, 8.5, 8.38, 5.0, 8.38, "3. {salt$_u$, 128-bit challenge α, 30 s TTL}", style='--', color='#0284c7', fs=8.3)
 
 draw_box(ax, 1.5, 6.18, 7.0, 1.85,
-         "Layer 1: Blinded ZK-STARK Prover (Per-Login Freshness)\n"
-         "• Build MiMC-17 + Davies-Meyer trace $(W_x, W_y, W_s)$ on $H$\n"
-         "• Blind with $Z_H \\cdot B_*(X)$ ($\\deg B \\geq 4q+2$; $k$-wise OTP)\n"
-         "• Merkle (0x00/0x01) + DEEP-ALI + Radix-2 FRI → $\\pi_{\\mathrm{STARK}}$",
-         '#fef9c3', '#ca8a04', fs=8.3)
+         "Layer 1 (Java Ref.): Blinded ZK-STARK Prover\n"
+         "• MiMC-17 + Davies-Meyer trace $(W_x, W_y, W_s)$ on $H$\n"
+         "• Blind with $Z_H \\cdot B_*(X)$ ($\\deg B \\geq 4q+2$; bind α in FS)\n"
+         "• Merkle (16 B salt) + DEEP-ALI + FRI → $\\pi_{\\mathrm{STARK}}$",
+         '#fef9c3', '#ca8a04', fs=8.2)
 
 draw_box(ax, 1.5, 5.02, 7.0, 0.88,
          "Layers 2 & 3: Live Telemetry Measurement\n"
@@ -256,18 +254,18 @@ draw_box(ax, 1.5, 5.02, 7.0, 0.88,
 draw_arrow(ax, 5.0, 4.55, 8.5, 4.55, "4. LoginProof {α, $\\pi_{\\mathrm{STARK}}$, $H'_{\\mathrm{DNA}}$, $v_{\\mathrm{live}}$}", fs=8.1)
 
 draw_box(ax, 6.1, 2.95, 3.65, 1.32,
-         "Strict Server Verification\n"
-         "• Consume α; verify $\\pi_{\\mathrm{STARK}}$\n"
+         "Target Strict Verification\n"
+         "• Verify α-bound $\\pi_{\\mathrm{STARK}}$ (Java)\n"
          "• Reject if $H'_{\\mathrm{DNA}} \\neq H_{\\mathrm{DNA}}$\n"
          "• Check $d(v_{\\mathrm{live}}, v_{\\mathrm{base}}) \\leq \\varepsilon_{\\mathrm{th}}$",
-         '#fff7ed', '#ea580c', fs=8.1)
+         '#fff7ed', '#ea580c', fs=8.0)
 
-draw_arrow(ax, 8.5, 2.48, 5.0, 2.48, "5. {SessionID, $K_{\\mathrm{sess}}$} → Worker RAM (HKDF)", style='--', color='#16a34a', fs=8.1)
+draw_arrow(ax, 8.5, 2.48, 5.0, 2.48, "5. Target {ID, $K_{\\mathrm{sess}}$} → Worker RAM (HKDF)", style='--', color='#16a34a', fs=7.9)
 
 hb_outer = patches.FancyBboxPatch((2.15, 0.65), 7.55, 1.58, boxstyle="round,pad=0.06,rounding_size=0.1",
                                   facecolor='#f8fafc', edgecolor='#0f766e', linewidth=1.3, zorder=2)
 ax.add_patch(hb_outer)
-ax.text(5.9, 2.08, "Continuous Heartbeat Loop (Every 30 s, 35 s Grace)", ha='center', va='center', fontsize=8.5, fontweight='bold', color='#0f766e')
+ax.text(5.9, 2.08, "Target Heartbeat Spec (Prototype Unkeyed SHA-256; GBSR Disabled)", ha='center', va='center', fontsize=8.0, fontweight='bold', color='#0f766e')
 draw_arrow(ax, 8.5, 1.62, 5.0, 1.62, "6a. Fresh single-use Nonce$_i$", style='--', color='#0f766e', fs=8.0)
 draw_arrow(ax, 5.0, 1.05, 8.5, 1.05, "6b. HMAC$_{K_{\\mathrm{sess}}}$(SessionID $\\parallel$ Nonce$_i$ $\\parallel$ $Q(v_{\\mathrm{live}})$)", fs=7.9)
 draw_arrow(ax, 5.0, 0.42, 1.5, 0.42, "7. Session active (revoke on fail/timeout)", style='--', color='#16a34a', fs=8.0)
@@ -280,7 +278,7 @@ plt.close(fig)
 # FIG 11 (fig08_security_matrix.jpeg): 7 Systems x 6 Features (with DPoP & mTLS + PARTIAL PQ)
 # ==============================================================================
 systems = [
-    "Proposed\n(Hardened)",
+    "Proposed\n(Measured / Ref.)",
     "OAuth 2.0\n+ mTLS",
     "OAuth 2.0\n+ DPoP",
     "TPM\nBinding",
@@ -343,51 +341,50 @@ ax.tick_params(which='minor', bottom=False, left=False)
 
 # Discrete legend instead of continuous colorbar
 leg_patches = [
-    patches.Patch(facecolor='#065f46', edgecolor='#0f172a', label='YES (Satisfied)'),
-    patches.Patch(facecolor='#fef08a', edgecolor='#0f172a', label='PART.* (Qualified)'),
-    patches.Patch(facecolor='#991b1b', edgecolor='#0f172a', label='NO (Absent)')
+    patches.Patch(facecolor='#065f46', edgecolor='#0f172a', label='YES / YES† (Demonstrated; †Java ref only)'),
+    patches.Patch(facecolor='#fef08a', edgecolor='#0f172a', label='PART. / PART.† / PART.* (Qualified)'),
+    patches.Patch(facecolor='#991b1b', edgecolor='#0f172a', label='NO / NO* (Absent / Not PQ at 61-bit)')
 ]
-ax.legend(handles=leg_patches, loc='upper center', bbox_to_anchor=(0.5, -0.18), ncol=3, frameon=True, fontsize=8.8)
-ax.set_title("Security Property Coverage Matrix Across Seven Schemes", fontsize=11.8, fontweight='bold', pad=10)
+ax.legend(handles=leg_patches, loc='upper center', bbox_to_anchor=(0.5, -0.18), ncol=3, frameon=True, fontsize=8.0)
+ax.set_title("Demonstrated Security Property Matrix (Matches PROTOCOL_AND_WORKLOAD_SPEC §3)", fontsize=11.0, fontweight='bold', pad=10)
 
 plt.tight_layout()
 plt.savefig(os.path.join(OUT_DIR, 'fig08_security_matrix.jpeg'), dpi=300, bbox_inches='tight', format='jpeg')
 plt.close(fig)
 
 # ==============================================================================
-# FIG 10 (fig11_latency_vs_security.jpeg): Measured Latency vs. Objective Verified YES Count (0..6)
-# Retires synthetic 750 ms placeholder; plots measured 1,659.9 ms browser mean & 1,301.6 ms JDK 17 F_{p^4}!
+# FIG 10 (fig11_latency_vs_security.jpeg): Measured Latency vs. Demonstrated Table VII YES Count (0..6)
+# Comparator latencies omitted (unmeasured in this work); plots only logged JDK 17 / Node / Browser runs!
 # ==============================================================================
-fig, ax = plt.subplots(figsize=(6.8, 4.7), dpi=300)
+fig, ax = plt.subplots(figsize=(7.0, 4.6), dpi=300)
 fig.patch.set_facecolor('white')
 ax.set_facecolor('#f8fafc')
 
-# (name, lat_ms, full_yes_count_out_of_6, color, offset_xy)
+# (name, lat_ms, full_yes_count_out_of_6, color, offset_xy, ha_align)
 pts = [
-    ("bcrypt", 50, 0, '#7c3aed', (18, 16)),
-    ("OAuth Bearer", 800, 0, '#dc2626', (12, 24)),
-    ("WebAuthn FIDO2", 600, 0, '#ea580c', (-78, 24)),
-    ("TPM Binding", 250, 1, '#0284c7', (16, 16)),
-    ("OAuth + DPoP", 790, 2, '#d97706', (-95, 32)),
-    ("OAuth + mTLS", 830, 2, '#b45309', (26, 20)),
-    ("Proposed JDK 17 Fp4 reference\n(prove time; 1 YES†)", 1118.8, 1, '#0284c7', (-205, 16)),
-    ("Earlier degree-7 browser prototype\n(client-side, 1,659.9 ms; 0 YES)", 1659.9, 0, '#059669', (-230, 30)),
+    ("Node Deg-7 Prover\n(N=250; no ZK/FRI: 27.1 ms; 0 YES)", 27.1, 0, '#64748b', (14, 18), 'left'),
+    ("JDK 17 Fp2 Blinded-FRI Ref\n(Win11: 109.2 ms [Arch: 72.3]; 1 YES†)", 109.2, 1, '#0891b2', (14, 72), 'left'),
+    ("JDK 17 Fp4 Blinded-FRI Target\n(Win11: 1,603.5 ms [Arch: 1,118.8]; 1 YES†)", 1603.5, 1, '#0284c7', (-16, 72), 'right'),
+    ("Earlier Deg-7 Browser Prototype\n(N=12 client reg+burst: 1,659.9 ms; 0 YES)", 1659.9, 0, '#059669', (-16, 18), 'right'),
 ]
 
-for name, lat, cnt, col, (dx, dy) in pts:
-    sz = 220 if "Proposed" in name else 135
+for name, lat, cnt, col, (dx, dy), ha_al in pts:
+    sz = 200 if "JDK 17" in name else 145
     ax.scatter(lat, cnt, s=sz, color=col, edgecolor='#0f172a', linewidth=1.4, zorder=4)
     ax.annotate(name, (lat, cnt), xytext=(dx, dy), textcoords='offset points',
-                fontsize=8.3, fontweight='bold' if "Proposed" in name else 'normal',
+                ha=ha_al, fontsize=8.0, fontweight='bold' if "JDK 17" in name else 'normal',
                 color='#0f172a', arrowprops=dict(arrowstyle='-', color='#64748b', lw=0.8),
-                bbox=dict(boxstyle='round,pad=0.18', facecolor='white', edgecolor='#cbd5e1', alpha=0.92), zorder=5)
+                bbox=dict(boxstyle='round,pad=0.20', facecolor='white', edgecolor='#cbd5e1', alpha=0.95), zorder=5)
 
-ax.set_xlim(-40, 1820)
-ax.set_ylim(-0.6, 5.6)
-ax.set_yticks([0, 1, 2, 3, 4, 5])
-ax.set_xlabel("Authentication Latency (ms; Proposed = Measured Browser / JDK 17 Mean)", fontsize=9.5, fontweight='bold')
-ax.set_ylabel("Qualified Properties Met (Table VIII YES Count / 6)", fontsize=9.4, fontweight='bold')
-ax.set_title("Measured vs. Reference Latency and Property Coverage (Table VIII)", fontsize=10.8, fontweight='bold', pad=8)
+ax.set_xlim(-60, 1920)
+ax.set_ylim(-0.5, 6.2)
+ax.set_yticks([0, 1, 2, 3, 4, 5, 6])
+ax.set_xlabel("Measured Prove / Client Execution Latency (ms; Win11 Ryzen 5 7535HS / Browser)", fontsize=9.2, fontweight='bold')
+ax.set_ylabel("Demonstrated Properties (Table VII YES Count / 6)", fontsize=9.2, fontweight='bold')
+ax.set_title("Measured Latency vs. Demonstrated Property Count (Comparator Latencies Omitted)", fontsize=10.3, fontweight='bold', pad=8)
+ax.text(0.5, 0.88, "Note: External comparators (DPoP, mTLS, FIDO2, TPM, bcrypt) were not benchmarked on this testbed and are omitted.\n†ZK property demonstrated in pure JDK 17 MinimalBlindStarkRef.java (commit 63b0a41); 0 YES in audited JS/WASM prototype.",
+        transform=ax.transAxes, ha='center', va='top', fontsize=7.6, color='#334155',
+        bbox=dict(boxstyle='round,pad=0.3', facecolor='#f1f5f9', edgecolor='#cbd5e1'))
 ax.grid(True, linestyle='--', alpha=0.45, zorder=0)
 ax.spines['top'].set_visible(False)
 ax.spines['right'].set_visible(False)
@@ -470,11 +467,11 @@ axR.set_xticks(xp)
 axR.set_xticklabels(pair_labels, fontsize=7.6)
 axR.set_ylim(0, 720)
 axR.set_ylabel('|Δ Index| (100-Iter Steps)', fontsize=9.2, fontweight='bold')
-axR.set_title('BWTS Index Shifts (Same-Day GPU=5/5 Match)', fontsize=9.5, fontweight='bold')
+axR.set_title('BWTS Index Shifts (1/5 Matches; 5/5 Reject Under Policy)', fontsize=9.0, fontweight='bold')
 axR.grid(axis='y', linestyle='--', alpha=0.45, zorder=0)
 axR.spines['top'].set_visible(False)
 axR.spines['right'].set_visible(False)
-fig.suptitle('Intra-Host Same-Day Variability Across 5 Repeated GPU Configurations', fontsize=11.0, fontweight='bold', y=1.01)
+fig.suptitle('Same-GPU Repeatability Groups (Grouped by gpu_hash; Physical Identity Unverified)', fontsize=10.5, fontweight='bold', y=1.01)
 plt.tight_layout()
 plt.savefig(os.path.join(OUT_DIR, 'fig04_roc_curve.jpeg'), dpi=300, bbox_inches='tight', format='jpeg')
 plt.close(fig)
@@ -487,9 +484,9 @@ node_burst_sd = float(nd_data['statistics']['gbsr_search_ms']['std'])
 br_zk_mean = float(np.mean(bwts_ms + zk_prep_ms))
 br_zk_sd = float(np.std(bwts_ms + zk_prep_ms, ddof=1))
 
-env_names = ['Node ZK Proof\n(N=250)', 'JDK17 F_p² Verify\n(N=10)', 'JDK17 F_p² Prove\n(N=10)', 'JDK17 F_p⁴ Verify\n(N=10)', 'Node Burst\n(N=250)', 'JDK17 F_p⁴ Prove\n(N=10)', 'Browser ZK+BWTS\n(N=12)']
-env_means = [node_zk_mean, 3.41, 52.49, 9.57, node_burst_mean, 1301.64, br_zk_mean]
-env_sds = [node_zk_sd, 0.64, 4.14, 1.68, node_burst_sd, 53.59, br_zk_sd]
+env_names = ['Node Deg-7 Prover\n(N=250)', 'JDK17 F_p² Verify\n(Win11, N=10)', 'JDK17 F_p² Prove\n(Win11, N=10)', 'JDK17 F_p⁴ Verify\n(Win11, N=10)', 'Node Burst\n(N=250)', 'JDK17 F_p⁴ Prove\n(Win11, N=10)', 'Deg-7 Browser\nZK+BWTS (N=12)']
+env_means = [node_zk_mean, 4.42, 109.18, 6.15, node_burst_mean, 1603.45, br_zk_mean]
+env_sds = [node_zk_sd, 0.77, 12.42, 1.03, node_burst_sd, 40.24, br_zk_sd]
 env_cols = ['#64748b', '#059669', '#0284c7', '#059669', '#94a3b8', '#1d4ed8', '#d97706']
 
 fig, ax = plt.subplots(figsize=(7.6, 4.2), dpi=300)
@@ -500,10 +497,10 @@ ax.bar(xe, env_means, yerr=env_sds, capsize=3.5, width=0.56, color=env_cols, edg
 for xi, m, sd in zip(xe, env_means, env_sds):
     ax.text(xi, m + sd + 45, f"{m:,.1f}", ha='center', va='bottom', fontsize=8.2, fontweight='bold', color='#0f172a')
 ax.set_xticks(xe)
-ax.set_xticklabels(env_names, fontsize=7.6)
+ax.set_xticklabels(env_names, fontsize=7.4)
 ax.set_ylim(0, 2750)
 ax.set_ylabel('Mean Latency ± SD (ms)', fontsize=9.8, fontweight='bold')
-ax.set_title('Measured Proving, Burst & Verification Latencies Across Verified Testbeds', fontsize=10.8, fontweight='bold', pad=8)
+ax.set_title('Measured Latencies (JDK 17 at 63b0a41 on Win11 Ryzen 5 7535HS vs. Deg-7 Prototype)', fontsize=9.8, fontweight='bold', pad=8)
 ax.grid(axis='y', linestyle='--', alpha=0.45, zorder=0)
 ax.spines['top'].set_visible(False)
 ax.spines['right'].set_visible(False)
@@ -511,31 +508,32 @@ plt.tight_layout()
 plt.savefig(os.path.join(OUT_DIR, 'fig05_far_frr_thresholds.jpeg'), dpi=300, bbox_inches='tight', format='jpeg')
 plt.close(fig)
 
-# FIG 8 (fig06_attack_success_rates.jpeg): Permissive Baseline vs Strict Pinning (N = 7,050)
+# FIG 8 (fig06_attack_success_rates.jpeg): Prototype Suite vs Java Policy Unit Test (N = 7,050)
 cats = ['Wrong Password\n(N = 3,000)', 'Replay Attack\n(N = 1,000)', 'Query Forgery\n(N = 1,000)', 'Token Theft\n(N = 2,000)', 'Emulator Drift\n(N = 50)']
 n_counts = [3000, 1000, 1000, 2000, 50]
-ucbs_pct = [0.12, 0.37, 0.37, 0.18, 7.11]
 base_hits = [0, 0, 0, 2000, 50]
 base_pct = [0.0, 0.0, 0.0, 100.0, 100.0]
 strict_pct = [0.0, 0.0, 0.0, 0.0, 0.0]
 y_idx = np.arange(len(cats))[::-1]
-fig, ax = plt.subplots(figsize=(6.8, 4.6), dpi=300)
+fig, ax = plt.subplots(figsize=(7.0, 4.7), dpi=300)
 fig.patch.set_facecolor('white')
 ax.set_facecolor('white')
-ax.barh(y_idx + 0.17, base_pct, height=0.32, color='#dc2626', edgecolor='#0f172a', lw=1.0, label='Baseline Permissive Fallback')
-ax.barh(y_idx - 0.17, strict_pct, height=0.32, color='#0d9488', edgecolor='#0f172a', lw=1.0, label='Hardened Strict-Pinning')
-for yi, hits, tot, bp, ucb in zip(y_idx, base_hits, n_counts, base_pct, ucbs_pct):
+ax.barh(y_idx + 0.17, base_pct, height=0.32, color='#dc2626', edgecolor='#0f172a', lw=1.0, label='Audited Prototype Fallback (real_test_suite.js)')
+ax.barh(y_idx - 0.17, strict_pct, height=0.32, color='#0d9488', edgecolor='#0f172a', lw=1.0, label='Java Strict Policy Unit Test (Fixed by Construction)')
+for yi, hits, tot, bp in zip(y_idx, base_hits, n_counts, base_pct):
     if bp > 50:
         ax.text(97.5, yi + 0.17, f"100.0% [{hits:,}/{tot:,}]", ha='right', va='center', fontsize=8.4, fontweight='bold', color='white')
     else:
         ax.text(1.8, yi + 0.17, f"0.0% [{hits:,}/{tot:,}]", ha='left', va='center', fontsize=8.4, fontweight='bold', color='#334155')
-    ax.text(1.8, yi - 0.17, f"0.0% (95% UCB {ucb:.2f}%)", ha='left', va='center', fontsize=8.4, fontweight='bold', color='#0f766e')
+    ax.text(1.8, yi - 0.17, f"0.0% [0/{tot:,} unit test]", ha='left', va='center', fontsize=8.4, fontweight='bold', color='#0f766e')
 ax.set_yticks(y_idx)
 ax.set_yticklabels(cats, fontsize=9.2, fontweight='bold')
 ax.set_xlim(0, 106)
-ax.set_xlabel('Attack Success Rate (%)', fontsize=10.2, fontweight='bold')
-ax.set_title('Bypass Rates: Baseline vs. Strict Pinning (N = 7,050)', fontsize=11.4, fontweight='bold', pad=10)
-ax.legend(loc='upper right', fontsize=8.6, frameon=True, facecolor='white', edgecolor='#cbd5e1')
+ax.set_xlabel('Acceptance / Bypass Rate (%)', fontsize=10.2, fontweight='bold')
+ax.set_title('Policy Unit Test vs. Prototype Fallback (N = 7,050 Deterministic Cases)', fontsize=10.6, fontweight='bold', pad=10)
+ax.legend(loc='upper right', fontsize=8.0, frameon=True, facecolor='white', edgecolor='#cbd5e1')
+ax.text(0.5, -0.17, "Caution: Same strict rule rejects 5/5 real same-GPU pairs in browser_12runs (tolerance uncalibrated; FRR unestablished).",
+        transform=ax.transAxes, ha='center', va='top', fontsize=7.8, color='#991b1b', fontweight='bold')
 ax.grid(axis='x', linestyle='--', alpha=0.45)
 ax.spines['top'].set_visible(False)
 ax.spines['right'].set_visible(False)
@@ -551,13 +549,13 @@ fig, ax = plt.subplots(figsize=(5.4, 4.4), dpi=300)
 fig.patch.set_facecolor('white')
 ax.set_facecolor('#f1f5f9')
 x_a = np.arange(len(atk_names))
-ax.bar(x_a - 0.18, atk_attempts, width=0.36, color='#2563eb', edgecolor='#0f172a', lw=1.0, label='Attempts')
-ax.bar(x_a + 0.18, [0] * len(atk_names), width=0.36, color='#dc2626', edgecolor='#0f172a', lw=1.0, label='Successes (Strict Pinning = 0)')
+ax.bar(x_a - 0.18, atk_attempts, width=0.36, color='#2563eb', edgecolor='#0f172a', lw=1.0, label='Unit Test Cases')
+ax.bar(x_a + 0.18, [0] * len(atk_names), width=0.36, color='#dc2626', edgecolor='#0f172a', lw=1.0, label='Java Policy Unit Failures (0)')
 ax.set_xticks(x_a)
 ax.set_xticklabels(atk_names, rotation=32, ha='right', fontsize=8.5)
 ax.set_ylim(0, 3450)
-ax.set_ylabel('Count', fontsize=10.0, fontweight='bold')
-ax.set_title('Attempts vs Success Count', fontsize=11.2, fontweight='bold')
+ax.set_ylabel('Case Count', fontsize=10.0, fontweight='bold')
+ax.set_title('Deterministic Unit-Test Case Counts (Fixed by Construction)', fontsize=10.2, fontweight='bold')
 ax.legend(loc='upper right', fontsize=8.5, frameon=True, facecolor='white', edgecolor='#cbd5e1')
 ax.grid(True, color='white', linestyle='-', linewidth=0.9)
 ax.spines['top'].set_visible(False)
