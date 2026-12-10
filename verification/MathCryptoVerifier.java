@@ -236,7 +236,7 @@ public final class MathCryptoVerifier {
             double[] stBwts = meanSd(bBwts);
             double[] stZkPrep = meanSd(bZkPrep);
             double[] stHw = meanSd(bHw);
-            System.out.printf(Locale.US, "Browser N=%d Nested Timing Proof:%n", bTotal.size());
+            System.out.printf(Locale.US, "Browser N=%d client-side timing (old degree-7 REGISTRATION path + GBSR + HW DNA; no server verify):%n", bTotal.size());
             System.out.printf(Locale.US, "  Total         = %.2f +/- %.2f ms (= ZK_phase + HW_phase)%n", stTotal[0], stTotal[1]);
             System.out.printf(Locale.US, "  ZK_phase      = %.2f +/- %.2f ms (wraps nested BWTS + poly prep)%n", stZk[0], stZk[1]);
             System.out.printf(Locale.US, "    BWTS nested = %.2f +/- %.2f ms%n", stBwts[0], stBwts[1]);
@@ -266,8 +266,9 @@ public final class MathCryptoVerifier {
                             entry.getKey().substring(0, 10), i0 + 1, i1 + 1, wasmMs.get(i0), wasmMs.get(i1), ratio, bwtsIdx.get(i0), bwtsIdx.get(i1));
                 }
             }
-            System.out.printf(Locale.US, "  Repeat Summary: %d/%d same-day GPU pairs invariant; %d/%d stable BWTS bucket index%n",
-                    repeatGroups, repeatGroups, stableIdxGroups, repeatGroups);
+            System.out.printf(Locale.US, "  Repeat Summary: %d groups share an identical gpu_hash (grouping is BY hash, so hash equality is by construction;%n"
+                    + "                  same-physical-device ground truth was not logged); %d/%d keep the same BWTS bucket index%n",
+                    repeatGroups, stableIdxGroups, repeatGroups);
 
             String nJson = Files.readString(nodePath, StandardCharsets.UTF_8);
             List<Double> nZk = extractJsonNumbers(nJson, "zk_proof_ms");

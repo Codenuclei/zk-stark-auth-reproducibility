@@ -297,23 +297,24 @@ features = [
     "Session Non-Export"
 ]
 
-# Values: 1.0 = YES, 0.5 = PARTIAL, 0.0 = NO (aligned 1-to-1 with Table VIII — strict conservative scoring)
+# Values: 1.0 = YES, 0.5 = PARTIAL, 0.0 = NO (aligned with spec Section 3: ratings = demonstrated, not designed; dagger = Java reference only)
+# NOTE: comparator latencies in fig11 below are illustrative and must be cited or removed in the manuscript.
 # Columns = systems[0..6], Rows = features[0..5]
 matrix = np.array([
     [0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],  # Post-Quantum (Proposed = NO* at p=2^61-1: 2^30.5 Grover)
-    [1.0, 1.0, 0.5, 1.0, 0.5, 0.0, 0.0],  # Device Binding (Proposed = short-window WebGL verified)
-    [1.0, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0],  # Cookie Replay Immune (cross-device replay; XSS excluded)
+    [0.0, 1.0, 0.5, 1.0, 0.5, 0.0, 0.0],  # Device Binding (Proposed = NO: prototype overwrote profiles; strict rule rejects 5/5 genuine)
+    [0.5, 1.0, 1.0, 0.0, 0.0, 0.0, 0.0],  # Replay (Proposed = PART.: alpha-bound login proof in Java ref only)
     [0.5, 0.5, 1.0, 0.0, 0.0, 0.0, 0.0],  # Per-Req / Heartbeat (Proposed=PART*: 30 s periodic + unlogged HTTP load)
-    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],  # Zero-Knowledge (Blinded-AIR + FRI in JDK 17 ref)
-    [1.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0],  # Session Non-Export (Worker HKDF closure in hardened design)
+    [1.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0],  # Zero-Knowledge (YES-dagger: masked trace + R + salted leaves, Java ref)
+    [0.0, 0.5, 0.5, 0.5, 0.0, 0.0, 0.0],  # Session Non-Export (Proposed = NO: tokens in localStorage; HKDF design not built)
 ])
 labels_grid = [
     ["NO*",   "NO",    "NO",    "NO",    "NO",    "NO", "NO"],
-    ["YES*",  "YES",   "PART.", "YES",   "PART.", "NO", "NO"],
-    ["YES*",  "YES",   "YES",   "NO",    "NO",    "NO", "NO"],
+    ["NO",    "YES",   "PART.", "YES",   "PART.", "NO", "NO"],
+    ["PART.†", "YES",  "YES",   "NO",    "NO",    "NO", "NO"],
     ["PART.*", "PART.", "YES",  "NO",    "NO",    "NO", "NO"],
-    ["YES",   "NO",    "NO",    "NO",    "NO",    "NO", "NO"],
-    ["YES*",  "PART.", "PART.", "PART.", "NO",    "NO", "NO"],
+    ["YES†",  "NO",    "NO",    "NO",    "NO",    "NO", "NO"],
+    ["NO",    "PART.", "PART.", "PART.", "NO",    "NO", "NO"],
 ]
 
 fig, ax = plt.subplots(figsize=(8.4, 4.4), dpi=300)
@@ -369,8 +370,8 @@ pts = [
     ("TPM Binding", 250, 1, '#0284c7', (16, 16)),
     ("OAuth + DPoP", 790, 2, '#d97706', (-95, 32)),
     ("OAuth + mTLS", 830, 2, '#b45309', (26, 20)),
-    ("Proposed JDK 17 Fp4 PoC\n(1,301.6 ms prove; 4 YES*)", 1301.6, 4, '#0284c7', (-205, 16)),
-    ("Proposed Live Browser\n(1,659.9 ms mean; 4 YES*)", 1659.9, 4, '#059669', (-195, -42)),
+    ("Proposed JDK 17 Fp4 reference\n(prove time; 1 YES†)", 1118.8, 1, '#0284c7', (-205, 16)),
+    ("Earlier degree-7 browser prototype\n(client-side, 1,659.9 ms; 0 YES)", 1659.9, 0, '#059669', (-230, 30)),
 ]
 
 for name, lat, cnt, col, (dx, dy) in pts:

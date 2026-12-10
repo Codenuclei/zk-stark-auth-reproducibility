@@ -1,4 +1,12 @@
 import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.ArrayList;
+import java.util.LinkedHashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
 import java.security.InvalidKeyException;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
@@ -10,9 +18,14 @@ import javax.crypto.Mac;
 import javax.crypto.spec.SecretKeySpec;
 
 /**
- * Pure JDK 17 Policy Ablation, Multi-Dimensional Euclidean BWTS Check (Eq. 4),
- * and Continuous 30 s HMAC-SHA256 Heartbeat Verifier (N = 7,050 attack vectors).
- * Zero external dependencies.
+ * Pure JDK 17 POLICY-LOGIC UNIT TEST of the proposed strict-pinning rule, the Eq. (4) Euclidean check,
+ * and a design-level HMAC-SHA256 heartbeat check.
+ *
+ * IMPORTANT SCOPE NOTE (revised): the 7,050 cases below are deterministic, hand-specified inputs
+ * (authOk / matchHw are fixed per attack class). Their outcome is fixed by construction, so they are a
+ * regression test of the policy function, NOT a statistical sample: no confidence interval applies.
+ * They were not run against the prototype server (whose hardware-validator.js overwrites the stored
+ * profile on GPU mismatch). Part B applies the same policy to the real 12-run browser data.
  */
 public final class StrictPinningAblation {
 
@@ -70,8 +83,15 @@ public final class StrictPinningAblation {
         return sb.toString();
     }
 
+    static List<Double> nums(String json, String key) {
+        List<Double> out = new ArrayList<>();
+        Matcher m = Pattern.compile("\"" + key + "\"\\s*:\\s*(-?\\d+(?:\\.\\d+)?)").matcher(json);
+        while (m.find()) out.add(Double.parseDouble(m.group(1)));
+        return out;
+    }
+
     public static void main(String[] args) {
-        System.out.println("=== Pure JDK 17 Strict Hardware Pinning Ablation (N = 7,050) ===");
+        System.out.println("=== Pure JDK 17 Strict-Pinning POLICY UNIT TEST (7,050 deterministic cases) + real-data check ===");
         DeviceProfile enrolled = new DeviceProfile(
                 "a1b2c3d4",
                 "e37c1785",
@@ -120,6 +140,40 @@ public final class StrictPinningAblation {
         }
         System.out.printf(Locale.US, "  TOTAL (N=%d): baseline_bypass=%d/%d (%.2f%%), strict_bypass=%d/%d (0.00%%)%n",
                 totalTrials, totalBaseBypass, totalTrials, 100.0 * totalBaseBypass / totalTrials, totalStrictBypass, totalTrials);
+        System.out.println("  (Deterministic unit cases: outcomes fixed by construction; not a statistical sample.)");
+
+        // PART B: apply the SAME strict policy to genuine same-GPU repeat logins from the real browser data.
+        Path bp = Path.of("data", "browser_12runs_anonymized.json");
+        if (Files.exists(bp)) {
+            try {
+                String js = Files.readString(bp, StandardCharsets.UTF_8);
+                List<String> gpus = new ArrayList<>();
+                Matcher mg = Pattern.compile("\"gpu_hash\"\\s*:\\s*\"([0-9a-f]+)\"").matcher(js);
+                while (mg.find()) gpus.add(mg.group(1));
+                List<Double> wasm = nums(js, "wasm_timing_ms"), idx = nums(js, "resonance_index"),
+                        base = nums(js, "baseline_time_us"), rec = nums(js, "recovery_time_us");
+                Map<String, List<Integer>> by = new LinkedHashMap<>();
+                for (int i = 0; i < gpus.size(); i++) by.computeIfAbsent(gpus.get(i), k -> new ArrayList<>()).add(i);
+                int pairs = 0, rejected = 0;
+                for (List<Integer> g : by.values()) {
+                    if (g.size() < 2) continue;
+                    int a = g.get(0), b = g.get(1);
+                    DeviceProfile enr = new DeviceProfile(gpus.get(a), "dna", wasm.get(a),
+                            new double[]{idx.get(a), base.get(a), rec.get(a) / 1000.0});
+                    DeviceProfile liv = new DeviceProfile(gpus.get(b), "dna", wasm.get(b),
+                            new double[]{idx.get(b), base.get(b), rec.get(b) / 1000.0});
+                    boolean ok = strictPinningPolicy(enr, liv, true);
+                    pairs++;
+                    if (!ok) rejected++;
+                    System.out.printf(Locale.US, "  Real same-GPU pair runs (%d,%d): L2=%.1f -> %s%n", a + 1, b + 1,
+                            euclideanL2(enr.gbsrVector(), liv.gbsrVector()), ok ? "ACCEPT" : "REJECT");
+                }
+                System.out.printf(Locale.US, "  PART B: strict policy rejects %d/%d genuine same-GPU re-logins in the real data%n", rejected, pairs);
+                System.out.println("          (eps_th and the 30%% gates are therefore NOT calibrated; FRR on real data is unestablished.)".replace("%%", "%"));
+            } catch (java.io.IOException e) {
+                System.out.println("  PART B skipped: " + e.getMessage());
+            }
+        }
 
         // Verify Genuine Profile Acceptance (same device, minor thermal jitter inside Eq. 4)
         DeviceProfile genuineJitter = new DeviceProfile(
@@ -145,6 +199,6 @@ public final class StrictPinningAblation {
         if (!freshOk || !replayBlocked || !forgedBlocked) {
             throw new IllegalStateException("Heartbeat HMAC/nonce check failed!");
         }
-        System.out.println("  Eq. (4) Euclidean genuine pass=true | Heartbeat HMAC fresh=true, replayBlocked=true, forgedKeyBlocked=true");
+        System.out.println("  Eq. (4) hand-picked genuine vector pass=true | Design-level HMAC heartbeat (not in prototype): fresh=true, replayBlocked=true, forgedKeyBlocked=true");
     }
 }

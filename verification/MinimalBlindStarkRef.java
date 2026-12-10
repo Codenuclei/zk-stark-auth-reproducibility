@@ -23,7 +23,8 @@ import java.util.Set;
  *   3. Three-column Blinded-AIR trace (W_x, W_y, W_s) interpolated on subgroup H (|H| = 32),
  *      independently masked with Z_H(X) * B_*(X) of degree b = 4q + 4 (> 4q + 2 opened points),
  *      AIR constraints C1..C5 -> quotient Q(X), domain-separated SHA-256 Merkle trees (0x00 / 0x01),
- *      Fiat-Shamir Transcript, DEEP OOD challenge z, 6-term F_0(X), and r = 10 radix-2 FRI folds.
+ *      Fiat-Shamir Transcript bound to the server login challenge, salted Merkle leaves, DEEP OOD challenge z,
+ *      7-term F_0(X) including a committed random masking polynomial R (deg R < K), and r = 10 radix-2 FRI folds.
  *   4. Executes BOTH:
  *      - PoC configuration: F_{p^2}, K = 1,024, N = 4,096 (rho = 1/4), r = 10, q = 36 (2^-29.88 Johnson)
  *      - Target configuration: F_{p^4}, K = 1,024, N = 16,384 (rho = 1/16), r = 10, q = 43 (2^-82.24 Johnson)
@@ -574,18 +575,38 @@ public final class MinimalBlindStarkRef {
     // -------------------------------------------------------------------------
     // 6. Blinded-AIR + DEEP + Radix-2 FRI Engine (Generic over F_{p^2} / F_{p^4})
     // -------------------------------------------------------------------------
+    /** Honest prover (NONE) or deliberately cheating provers used to exercise the verifier's algebraic checks. */
+    enum Tamper { NONE, OOD_WX, FINAL_CONST }
+
+    static final int LEAF_SALT_BYTES = 16; // salted (hiding) Merkle leaves for trace, Q and R trees
+
+    static byte[] cat(byte[] a, byte[] b) {
+        byte[] out = new byte[a.length + b.length];
+        System.arraycopy(a, 0, out, 0, a.length);
+        System.arraycopy(b, 0, out, a.length, b.length);
+        return out;
+    }
+
+    static byte[] freshSalt() {
+        byte[] s = new byte[LEAF_SALT_BYTES];
+        RNG.nextBytes(s);
+        return s;
+    }
+
     static final class Proof<F> {
         final byte[] traceRoot;
         final byte[] qRoot;
+        final byte[] rRoot; // commitment to the random ZK masking polynomial R(X), deg R < K
         final F wxZ, wxGz, wyZ, wsZ, wsGz;
         final List<byte[]> friRoots;
         final F finalConstant;
         final List<QueryOpening<F>> queryOpenings;
 
-        Proof(byte[] traceRoot, byte[] qRoot, F wxZ, F wxGz, F wyZ, F wsZ, F wsGz,
+        Proof(byte[] traceRoot, byte[] qRoot, byte[] rRoot, F wxZ, F wxGz, F wyZ, F wsZ, F wsGz,
               List<byte[]> friRoots, F finalConstant, List<QueryOpening<F>> queryOpenings) {
             this.traceRoot = traceRoot;
             this.qRoot = qRoot;
+            this.rRoot = rRoot;
             this.wxZ = wxZ;
             this.wxGz = wxGz;
             this.wyZ = wyZ;
@@ -599,16 +620,19 @@ public final class MinimalBlindStarkRef {
 
     static final class TraceOpening<F> {
         final F wx, wy, ws;
+        final byte[] salt;
         final List<byte[]> path;
-        TraceOpening(F wx, F wy, F ws, List<byte[]> path) {
-            this.wx = wx; this.wy = wy; this.ws = ws; this.path = path;
+        TraceOpening(F wx, F wy, F ws, byte[] salt, List<byte[]> path) {
+            this.wx = wx; this.wy = wy; this.ws = ws; this.salt = salt; this.path = path;
         }
     }
 
+    /** Single-value opening (used for Q and for the masking polynomial R). */
     static final class QOpening<F> {
         final F q;
+        final byte[] salt;
         final List<byte[]> path;
-        QOpening(F q, List<byte[]> path) { this.q = q; this.path = path; }
+        QOpening(F q, byte[] salt, List<byte[]> path) { this.q = q; this.salt = salt; this.path = path; }
     }
 
     static final class FriLayerOpening<F> {
@@ -627,11 +651,13 @@ public final class MinimalBlindStarkRef {
         final int baseIdx;
         final Map<Integer, TraceOpening<F>> traceOpen;
         final Map<Integer, QOpening<F>> qOpen;
+        final Map<Integer, QOpening<F>> rOpen;
         final List<FriLayerOpening<F>> friOpen;
         QueryOpening(int baseIdx, Map<Integer, TraceOpening<F>> traceOpen,
-                     Map<Integer, QOpening<F>> qOpen, List<FriLayerOpening<F>> friOpen) {
+                     Map<Integer, QOpening<F>> qOpen, Map<Integer, QOpening<F>> rOpen,
+                     List<FriLayerOpening<F>> friOpen) {
             this.baseIdx = baseIdx; this.traceOpen = traceOpen;
-            this.qOpen = qOpen; this.friOpen = friOpen;
+            this.qOpen = qOpen; this.rOpen = rOpen; this.friOpen = friOpen;
         }
     }
 
@@ -693,7 +719,20 @@ public final class MinimalBlindStarkRef {
             return out;
         }
 
-        Proof<F> prove(String username, byte[] salt, String password, F yPub) {
+        /** Random polynomial R(X) of degree < K evaluated on D (zero-knowledge mask for the FRI batch). */
+        private F[] randomMaskEvals() {
+            F[] coeffs = ff.newArray(K_DEGREE);
+            for (int i = 0; i < K_DEGREE; i++) coeffs[i] = ff.randomElem();
+            F[] ev = ff.newArray(nDomain);
+            for (int i = 0; i < nDomain; i++) ev[i] = polyEval(ff, coeffs, dPoints[i]);
+            return ev;
+        }
+
+        Proof<F> prove(String username, byte[] serverChallenge, byte[] salt, String password, F yPub) {
+            return prove(username, serverChallenge, salt, password, yPub, Tamper.NONE);
+        }
+
+        Proof<F> prove(String username, byte[] serverChallenge, byte[] salt, String password, F yPub, Tamper tamper) {
             long sInt = deriveSecretS(salt, password);
             F[] xsT = ff.newArray(T_STEPS);
             F[] ysT = ff.newArray(T_STEPS);
@@ -720,6 +759,7 @@ public final class MinimalBlindStarkRef {
             F[] evalWy = ff.newArray(nDomain);
             F[] evalWs = ff.newArray(nDomain);
             byte[][] traceLeaves = new byte[nDomain][];
+            byte[][] traceSalts = new byte[nDomain][];
             int elemLen = ff.toBytes(ff.zero()).length;
             for (int i = 0; i < nDomain; i++) {
                 F d = dPoints[i];
@@ -730,13 +770,15 @@ public final class MinimalBlindStarkRef {
                 System.arraycopy(ff.toBytes(evalWx[i]), 0, leaf, 0, elemLen);
                 System.arraycopy(ff.toBytes(evalWy[i]), 0, leaf, elemLen, elemLen);
                 System.arraycopy(ff.toBytes(evalWs[i]), 0, leaf, 2 * elemLen, elemLen);
-                traceLeaves[i] = leaf;
+                traceSalts[i] = freshSalt();
+                traceLeaves[i] = cat(traceSalts[i], leaf);
             }
             MerkleTree traceTree = new MerkleTree(traceLeaves);
 
-            Transcript tr = new Transcript("ZK-STARK-AUTH-V2");
+            Transcript tr = new Transcript("ZK-STARK-AUTH-V3");
             tr.absorb("user", username.getBytes(StandardCharsets.UTF_8));
             tr.absorb("ypub", ff.toBytes(yPub));
+            tr.absorb("server_challenge", serverChallenge); // binds the proof to the single-use login challenge
             tr.absorb("trace_root", traceTree.root);
 
             F a1 = tr.challengeField(ff, "alpha1");
@@ -751,6 +793,7 @@ public final class MinimalBlindStarkRef {
 
             F[] evalQ = ff.newArray(nDomain);
             byte[][] qLeaves = new byte[nDomain][];
+            byte[][] qSalts = new byte[nDomain][];
             F[] evalK = ff.newArray(nDomain);
             for (int i = 0; i < nDomain; i++) {
                 F d = dPoints[i];
@@ -773,10 +816,24 @@ public final class MinimalBlindStarkRef {
                 F t4 = ff.div(ff.mul(a4, c4), ff.sub(d, hFirst));
                 F t5 = ff.div(ff.mul(a5, c5), ff.sub(d, hLast));
                 evalQ[i] = ff.add(ff.add(t123, t4), t5);
-                qLeaves[i] = ff.toBytes(evalQ[i]);
+                qSalts[i] = freshSalt();
+                qLeaves[i] = cat(qSalts[i], ff.toBytes(evalQ[i]));
             }
             MerkleTree qTree = new MerkleTree(qLeaves);
             tr.absorb("q_root", qTree.root);
+
+            // Zero-knowledge mask: commit a fresh uniformly random R(X), deg R < K, before the batching
+            // coefficients are drawn; F_0 = (DEEP terms) + b7 * R is then a uniformly random polynomial of
+            // degree < K, independent of the witness, so FRI layer openings carry no witness information.
+            F[] evalR = randomMaskEvals();
+            byte[][] rLeaves = new byte[nDomain][];
+            byte[][] rSalts = new byte[nDomain][];
+            for (int i = 0; i < nDomain; i++) {
+                rSalts[i] = freshSalt();
+                rLeaves[i] = cat(rSalts[i], ff.toBytes(evalR[i]));
+            }
+            MerkleTree rTree = new MerkleTree(rLeaves);
+            tr.absorb("r_root", rTree.root);
 
             F z = tr.challengeField(ff, "deep_z");
             while (ff.pow(z, nDomain).equals(ff.one()) || ff.pow(z, nDomain).equals(gShiftN)) {
@@ -788,6 +845,7 @@ public final class MinimalBlindStarkRef {
             F wyZ = polyEval(ff, wyBlind, z);
             F wsZ = polyEval(ff, wsBlind, z);
             F wsGz = polyEval(ff, wsBlind, gz);
+            if (tamper == Tamper.OOD_WX) wxZ = ff.add(wxZ, ff.one()); // cheating prover: false OOD claim
 
             tr.absorb("ood_wx_z", ff.toBytes(wxZ));
             tr.absorb("ood_wx_gz", ff.toBytes(wxGz));
@@ -801,6 +859,7 @@ public final class MinimalBlindStarkRef {
             F b4 = tr.challengeField(ff, "b4");
             F b5 = tr.challengeField(ff, "b5");
             F b6 = tr.challengeField(ff, "b6");
+            F b7 = tr.challengeField(ff, "b7");
 
             F qZ = evalQuotientPoint(z, wxZ, wxGz, wyZ, wsZ, wsGz, polyEval(ff, kPoly, z), yPub, a1, a2, a3, a4, a5, hFirst, hLast);
 
@@ -815,6 +874,7 @@ public final class MinimalBlindStarkRef {
                 acc = ff.add(acc, ff.mul(ff.mul(b4, ff.sub(evalWs[i], wsZ)), dzInv));
                 acc = ff.add(acc, ff.mul(ff.mul(b5, ff.sub(evalWs[i], wsGz)), dgzInv));
                 acc = ff.add(acc, ff.mul(ff.mul(b6, ff.sub(evalQ[i], qZ)), dzInv));
+                acc = ff.add(acc, ff.mul(b7, evalR[i]));
                 f0[i] = acc;
             }
 
@@ -851,6 +911,7 @@ public final class MinimalBlindStarkRef {
                 friEvals.add(curEvals);
             }
             F finalConst = curEvals[0];
+            if (tamper == Tamper.FINAL_CONST) finalConst = ff.add(finalConst, ff.one()); // cheating prover
             tr.absorb("fri_final", ff.toBytes(finalConst));
 
             int[] qIndices = tr.challengeIndices("fri_queries", numQueries, nDomain / 2);
@@ -863,11 +924,13 @@ public final class MinimalBlindStarkRef {
 
                 Map<Integer, TraceOpening<F>> tOpen = new HashMap<>();
                 for (int idx : new int[]{idxPos, idxNeg, idxPosS, idxNegS}) {
-                    tOpen.put(idx, new TraceOpening<>(evalWx[idx], evalWy[idx], evalWs[idx], traceTree.open(idx)));
+                    tOpen.put(idx, new TraceOpening<>(evalWx[idx], evalWy[idx], evalWs[idx], traceSalts[idx], traceTree.open(idx)));
                 }
                 Map<Integer, QOpening<F>> qOpen = new HashMap<>();
+                Map<Integer, QOpening<F>> rOpen = new HashMap<>();
                 for (int idx : new int[]{idxPos, idxNeg}) {
-                    qOpen.put(idx, new QOpening<>(evalQ[idx], qTree.open(idx)));
+                    qOpen.put(idx, new QOpening<>(evalQ[idx], qSalts[idx], qTree.open(idx)));
+                    rOpen.put(idx, new QOpening<>(evalR[idx], rSalts[idx], rTree.open(idx)));
                 }
                 List<FriLayerOpening<F>> fOpen = new ArrayList<>(FRI_ROUNDS);
                 int idxR = baseIdx;
@@ -884,9 +947,9 @@ public final class MinimalBlindStarkRef {
                     idxR = pIdx;
                     nR = halfR;
                 }
-                openings.add(new QueryOpening<>(baseIdx, tOpen, qOpen, fOpen));
+                openings.add(new QueryOpening<>(baseIdx, tOpen, qOpen, rOpen, fOpen));
             }
-            return new Proof<>(traceTree.root, qTree.root, wxZ, wxGz, wyZ, wsZ, wsGz, friRoots, finalConst, openings);
+            return new Proof<>(traceTree.root, qTree.root, rTree.root, wxZ, wxGz, wyZ, wsZ, wsGz, friRoots, finalConst, openings);
         }
 
         private F evalQuotientPoint(F pt, F wxP, F wxGp, F wyP, F wsP, F wsGp, F kP, F yPub,
@@ -906,10 +969,11 @@ public final class MinimalBlindStarkRef {
 
         private F wydOrVal(F val) { return val; }
 
-        String verify(String username, F yPub, Proof<F> proof) {
-            Transcript tr = new Transcript("ZK-STARK-AUTH-V2");
+        String verify(String username, byte[] serverChallenge, F yPub, Proof<F> proof) {
+            Transcript tr = new Transcript("ZK-STARK-AUTH-V3");
             tr.absorb("user", username.getBytes(StandardCharsets.UTF_8));
             tr.absorb("ypub", ff.toBytes(yPub));
+            tr.absorb("server_challenge", serverChallenge);
             tr.absorb("trace_root", proof.traceRoot);
 
             F a1 = tr.challengeField(ff, "alpha1");
@@ -918,6 +982,7 @@ public final class MinimalBlindStarkRef {
             F a4 = tr.challengeField(ff, "alpha4");
             F a5 = tr.challengeField(ff, "alpha5");
             tr.absorb("q_root", proof.qRoot);
+            tr.absorb("r_root", proof.rRoot);
 
             F z = tr.challengeField(ff, "deep_z");
             while (ff.pow(z, nDomain).equals(ff.one()) || ff.pow(z, nDomain).equals(gShiftN)) {
@@ -935,6 +1000,7 @@ public final class MinimalBlindStarkRef {
             F b4 = tr.challengeField(ff, "b4");
             F b5 = tr.challengeField(ff, "b5");
             F b6 = tr.challengeField(ff, "b6");
+            F b7 = tr.challengeField(ff, "b7");
 
             F hFirst = hPoints[0];
             F hLast = hPoints[T_STEPS - 1];
@@ -971,12 +1037,18 @@ public final class MinimalBlindStarkRef {
                     System.arraycopy(ff.toBytes(to.wx), 0, leaf, 0, elemLen);
                     System.arraycopy(ff.toBytes(to.wy), 0, leaf, elemLen, elemLen);
                     System.arraycopy(ff.toBytes(to.ws), 0, leaf, 2 * elemLen, elemLen);
-                    if (!MerkleTree.verify(proof.traceRoot, idx, leaf, to.path)) return "trace merkle fail";
+                    if (to.salt == null || to.salt.length != LEAF_SALT_BYTES) return "bad trace salt";
+                    if (!MerkleTree.verify(proof.traceRoot, idx, cat(to.salt, leaf), to.path)) return "trace merkle fail";
                 }
                 for (int idx : new int[]{idxPos, idxNeg}) {
                     QOpening<F> qop = qo.qOpen.get(idx);
                     if (qop == null) return "missing Q open";
-                    if (!MerkleTree.verify(proof.qRoot, idx, ff.toBytes(qop.q), qop.path)) return "Q merkle fail";
+                    if (qop.salt == null || qop.salt.length != LEAF_SALT_BYTES) return "bad Q salt";
+                    if (!MerkleTree.verify(proof.qRoot, idx, cat(qop.salt, ff.toBytes(qop.q)), qop.path)) return "Q merkle fail";
+                    QOpening<F> rop = qo.rOpen == null ? null : qo.rOpen.get(idx);
+                    if (rop == null) return "missing R open";
+                    if (rop.salt == null || rop.salt.length != LEAF_SALT_BYTES) return "bad R salt";
+                    if (!MerkleTree.verify(proof.rRoot, idx, cat(rop.salt, ff.toBytes(rop.q)), rop.path)) return "R merkle fail";
                 }
 
                 Map<Integer, F> f0Pair = new HashMap<>();
@@ -998,14 +1070,20 @@ public final class MinimalBlindStarkRef {
                     acc = ff.add(acc, ff.mul(ff.mul(b4, ff.sub(curT.ws, proof.wsZ)), dzInv));
                     acc = ff.add(acc, ff.mul(ff.mul(b5, ff.sub(curT.ws, proof.wsGz)), dgzInv));
                     acc = ff.add(acc, ff.mul(ff.mul(b6, ff.sub(qop.q, qZ)), dzInv));
+                    acc = ff.add(acc, ff.mul(b7, qo.rOpen.get(idx).q));
                     f0Pair.put(idx, acc);
                 }
 
+                if (qo.friOpen.size() != FRI_ROUNDS) return "wrong FRI layer count";
                 F xCurBase = dPoints[idxPos];
                 F prevFolded = null;
+                int expectedPos = idxPos;      // position of this query's point in the current layer
                 for (int r = 0; r < FRI_ROUNDS; r++) {
                     FriLayerOpening<F> fo = qo.friOpen.get(r);
                     byte[] rRoot = proof.friRoots.get(r);
+                    int halfR = nDomain >> (r + 1);
+                    // The opened position is derived from the query index, never chosen by the prover.
+                    if (fo.posIdx != expectedPos % halfR) return "FRI position mismatch at round " + r;
                     if (!MerkleTree.verify(rRoot, fo.posIdx, ff.toBytes(fo.fPos), fo.posPath)) return "FRI pos merkle fail";
                     if (!MerkleTree.verify(rRoot, fo.posIdx + (nDomain >> (r + 1)), ff.toBytes(fo.fNeg), fo.negPath)) return "FRI neg merkle fail";
 
@@ -1014,10 +1092,13 @@ public final class MinimalBlindStarkRef {
                             return "FRI round 0 mismatch with DEEP";
                         }
                     } else {
-                        if (!prevFolded.equals(fo.fPos) && !prevFolded.equals(fo.fNeg)) {
-                            return "FRI collinearity mismatch at round " + r;
+                        // The previous fold must equal the value at THIS query's exact position (not either one).
+                        F atQuery = (expectedPos >= halfR) ? fo.fNeg : fo.fPos;
+                        if (!prevFolded.equals(atQuery)) {
+                            return "FRI fold mismatch at round " + r;
                         }
                     }
+                    expectedPos = fo.posIdx; // folded value lands at index posIdx of the next layer
                     F fEven = ff.mul(ff.add(fo.fPos, fo.fNeg), ff.twoInv());
                     F fOdd = ff.div(ff.sub(fo.fPos, fo.fNeg), ff.add(xCurBase, xCurBase));
                     prevFolded = ff.add(fEven, ff.mul(friBetas.get(r), fOdd));
@@ -1046,46 +1127,56 @@ public final class MinimalBlindStarkRef {
                 + ", deg(B)=" + engine.blindDeg + ", r=" + FRI_ROUNDS + ", q=" + engine.numQueries);
 
         // 1. Completeness + Multi-login ZK Unlinkability + Soundness Rejections
-        Proof<F> p1 = engine.prove("alice", salt, pw, yPub);
-        String v1 = engine.verify("alice", yPub, p1);
+        byte[] alpha1 = freshSalt(); // server-issued single-use 128-bit login challenge
+        byte[] alpha2 = freshSalt(); // a later login's challenge
+        Proof<F> p1 = engine.prove("alice", alpha1, salt, pw, yPub);
+        String v1 = engine.verify("alice", alpha1, yPub, p1);
         assertTrue("OK".equals(v1), tag + " completeness failed: " + v1);
 
-        Proof<F> p2 = engine.prove("alice", salt, pw, yPub);
-        String v2 = engine.verify("alice", yPub, p2);
+        Proof<F> p2 = engine.prove("alice", alpha2, salt, pw, yPub);
+        String v2 = engine.verify("alice", alpha2, yPub, p2);
         assertTrue("OK".equals(v2), tag + " second login failed: " + v2);
         boolean rootsDiffer = !Arrays.equals(p1.traceRoot, p2.traceRoot);
         boolean oodDiffer = !p1.wxZ.equals(p2.wxZ) && !p1.wsZ.equals(p2.wsZ);
-        assertTrue(rootsDiffer && oodDiffer, tag + " ZK unlinkability failed!");
+        assertTrue(rootsDiffer && oodDiffer, tag + " fresh-randomness check failed!");
 
-        Proof<F> badPw = engine.prove("alice", salt, "WrongPassword!", yPub);
-        String vBadPw = engine.verify("alice", yPub, badPw);
+        // Replay: a captured proof presented against a NEW challenge must fail (the server separately
+        // rejects re-use of a consumed challenge; that check lives in the server, not in this verifier).
+        String vReplay = engine.verify("alice", alpha2, yPub, p1);
+        assertTrue(!"OK".equals(vReplay), tag + " replayed proof accepted under a new challenge!");
+
+        Proof<F> badPw = engine.prove("alice", alpha1, salt, "WrongPassword!", yPub);
+        String vBadPw = engine.verify("alice", alpha1, yPub, badPw);
         assertTrue(!"OK".equals(vBadPw), tag + " wrong password accepted!");
 
-        Proof<F> tamperedOod = new Proof<>(p1.traceRoot, p1.qRoot, engine.ff.add(p1.wxZ, engine.ff.one()),
-                p1.wxGz, p1.wyZ, p1.wsZ, p1.wsGz, p1.friRoots, p1.finalConstant, p1.queryOpenings);
-        String vBadOod = engine.verify("alice", yPub, tamperedOod);
-        assertTrue(!"OK".equals(vBadOod), tag + " tampered OOD accepted!");
+        // Cheating provers that keep the Fiat-Shamir transcript consistent, so the rejection must come
+        // from the algebraic DEEP/FRI checks rather than from query-index re-derivation.
+        Proof<F> cheatOod = engine.prove("alice", alpha1, salt, pw, yPub, Tamper.OOD_WX);
+        String vBadOod = engine.verify("alice", alpha1, yPub, cheatOod);
+        assertTrue(!"OK".equals(vBadOod), tag + " false OOD claim accepted!");
+        assertTrue(!vBadOod.startsWith("query index"), tag + " OOD cheat rejected only by index re-derivation");
 
-        Proof<F> tamperedFinal = new Proof<>(p1.traceRoot, p1.qRoot, p1.wxZ, p1.wxGz, p1.wyZ, p1.wsZ, p1.wsGz,
-                p1.friRoots, engine.ff.add(p1.finalConstant, engine.ff.one()), p1.queryOpenings);
-        String vBadFinal = engine.verify("alice", yPub, tamperedFinal);
-        assertTrue(!"OK".equals(vBadFinal), tag + " tampered FRI final accepted!");
+        Proof<F> cheatFinal = engine.prove("alice", alpha1, salt, pw, yPub, Tamper.FINAL_CONST);
+        String vBadFinal = engine.verify("alice", alpha1, yPub, cheatFinal);
+        assertTrue(!"OK".equals(vBadFinal), tag + " false FRI final constant accepted!");
+        assertTrue(!vBadFinal.startsWith("query index"), tag + " final-constant cheat rejected only by index re-derivation");
 
-        System.out.println("  Completeness=OK | ZK_Unlinkable(trace_roots_differ=" + rootsDiffer + ", ood_differ=" + oodDiffer + ")");
-        System.out.println("  Soundness Rejections: wrongPw=[" + vBadPw + "], tamperOOD=[" + vBadOod + "], tamperFinal=[" + vBadFinal + "]");
+        System.out.println("  Completeness=OK | fresh per-login commitments (trace_roots_differ=" + rootsDiffer + ", ood_differ=" + oodDiffer + ")");
+        System.out.println("  Rejections: replay_new_challenge=[" + vReplay + "], wrongPw=[" + vBadPw
+                + "], cheatOOD=[" + vBadOod + "], cheatFinal=[" + vBadFinal + "]");
 
         // 2. Warmed JIT Latency Benchmark (Mean +/- SD)
         for (int w = 0; w < warmupRuns; w++) {
-            Proof<F> wp = engine.prove("alice", salt, pw, yPub);
-            engine.verify("alice", yPub, wp);
+            Proof<F> wp = engine.prove("alice", alpha1, salt, pw, yPub);
+            engine.verify("alice", alpha1, yPub, wp);
         }
         double[] proveMs = new double[benchRuns];
         double[] verifyMs = new double[benchRuns];
         for (int b = 0; b < benchRuns; b++) {
             long t0 = System.nanoTime();
-            Proof<F> bp = engine.prove("alice", salt, pw, yPub);
+            Proof<F> bp = engine.prove("alice", alpha1, salt, pw, yPub);
             long t1 = System.nanoTime();
-            String ok = engine.verify("alice", yPub, bp);
+            String ok = engine.verify("alice", alpha1, yPub, bp);
             long t2 = System.nanoTime();
             assertTrue("OK".equals(ok), "Bench verification failed");
             proveMs[b] = (t1 - t0) / 1_000_000.0;
@@ -1134,6 +1225,9 @@ public final class MinimalBlindStarkRef {
 
     public static void main(String[] args) {
         System.out.println("=== Pure JDK 17 Hardened Blinded-AIR + DEEP + Radix-2 FRI Verification ===");
+        System.out.println("Host: " + System.getProperty("os.name") + " " + System.getProperty("os.arch")
+                + ", cores=" + Runtime.getRuntime().availableProcessors() + ", java=" + System.getProperty("java.version")
+                + " (timings are hardware-dependent; report CPU model alongside them)");
         System.out.println("Base Prime p = 2^61 - 1 = " + P + " | Trace T = " + T_STEPS + " | F_{p^4} delta = " + Fp4.DELTA);
 
         // Quick exact BigInteger cross-check of fast Math.multiplyHigh Mersenne fpMul

@@ -1,4 +1,4 @@
 # Optional dependencies for regenerating manuscript figures only:
-# (All scripts in verification/ require Python 3.10+ stdlib, JDK 8+, and Node.js 18+ only.)
+# (All scripts in verification/ require only JDK 17+; no other runtime is needed.)
 matplotlib>=3.7.0
 numpy>=1.24.0
